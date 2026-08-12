@@ -1,0 +1,28 @@
+TABLE_CATALOG,TABLE_SCHEMA,TABLE_NAME,TABLE_LABEL,NAV_MENU,COLUMN_NAME,COLUMN_LABEL,FK_TYPE,FK_TABLE,TEST_DATA_SET,ORDINAL_POSITION,COLUMN_DEFAULT,RWK,IS_NULLABLE,DATA_TYPE,MSSQL_DATA_TYPE,CHARACTER_MAXIMUM_LENGTH,URI,IS_AUDITED
+crm,app,customer,Customer,Sales,id,Customer ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,1
+crm,app,customer,,,name,Name,,,companies,2,NULL,1,NO,VARCHAR,nvarchar,255,,1
+crm,app,customer,,,industry,Industry,,,,3,NULL,0,YES,VARCHAR,nvarchar,100,,1
+crm,app,customer,,,annual_revenue,Annual Revenue,,,,4,NULL,0,YES,NUMERIC,decimal,NULL,,1
+crm,app,customer,,,created_date,Created,,,,5,(getdate()),0,YES,TIMESTAMP,datetime,NULL,,1
+crm,app,contact,Contact,Sales,id,Contact ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,1
+crm,app,contact,,,customer_id,Customer,parent,customer,,2,NULL,1,NO,BIGINT,bigint,NULL,,1
+crm,app,contact,,,first_name,First Name,,,firstnames,3,NULL,1,NO,VARCHAR,nvarchar,50,,1
+crm,app,contact,,,last_name,Last Name,,,lastnames,4,NULL,1,NO,VARCHAR,nvarchar,50,,1
+crm,app,contact,,,email,Email,,,emailAddresses,5,NULL,0,YES,VARCHAR,nvarchar,100,,1
+crm,app,contact,,,phone,Phone,,,,6,NULL,0,YES,VARCHAR,nvarchar,30,,1
+crm,app,contact,,,title,Job Title,,,,7,NULL,0,YES,VARCHAR,nvarchar,100,,1
+crm,app,opportunity_stage,Stage,Sales,id,Stage ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,0
+crm,app,opportunity_stage,,,name,Name,,,,2,NULL,1,NO,VARCHAR,nvarchar,50,,0
+crm,app,opportunity,Opportunity,Sales,id,Opportunity ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,1
+crm,app,opportunity,,,customer_id,Customer,parent,customer,,2,NULL,1,NO,BIGINT,bigint,NULL,,1
+crm,app,opportunity,,,name,Name,,,,3,NULL,1,NO,VARCHAR,nvarchar,255,,1
+crm,app,opportunity,,,stage_id,Stage,enum,opportunity_stage,,4,1,0,NO,BIGINT,bigint,NULL,,1
+crm,app,opportunity,,,amount,Amount,,,,5,NULL,0,YES,NUMERIC,decimal,NULL,,1
+crm,app,opportunity,,,close_date,Close Date,,,,6,NULL,0,YES,DATE,date,NULL,,1
+crm,app,activity_type,Activity Type,Sales,id,Activity Type ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,0
+crm,app,activity_type,,,name,Name,,,,2,NULL,1,NO,VARCHAR,nvarchar,50,,0
+crm,app,activity,Activity,Sales,id,Activity ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,1
+crm,app,activity,,,contact_id,Contact,parent,contact,,2,NULL,1,NO,BIGINT,bigint,NULL,,1
+crm,app,activity,,,activity_type_id,Type,enum,activity_type,,3,1,0,NO,BIGINT,bigint,NULL,,1
+crm,app,activity,,,notes,Notes,,,,4,NULL,0,YES,TEXT,nvarchar,NULL,,1
+crm,app,activity,,,activity_date,Date,,,,5,(getdate()),1,NO,TIMESTAMP,datetime,NULL,,1

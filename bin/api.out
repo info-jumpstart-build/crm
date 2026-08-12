@@ -1,0 +1,25 @@
+API Server listening on http://0.0.0.0:5200
+2026-08-08 18:45:57 INFO erickohlenberg api API server listening on http://0.0.0.0:5200
+2026-08-08 18:45:57 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-08-08 18:45:57', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'API server listening on http://0.0.0.0:5200'); on connection 'default'.
+2026-08-08 18:45:57 INFO erickohlenberg api notification: in-process delivery registered for http://MacBookPro:5200
+==============================================
+API Server Registration
+==============================================
+API Server ID: MacBookPro:5200
+Computer Name: MacBookPro
+Port:          5200
+URL:           http://MacBookPro:5200
+User:          erickohlenberg@MacBookPro
+OS:            macOS 24.6.0 (aarch64)
+==============================================
+2026-08-08 18:45:57 DEBUG erickohlenberg api Processing ServerNodeLogic put
+2026-08-08 18:45:57 DEBUG erickohlenberg api Executing sql select * from "core"."server_node" where "hostname"='MacBookPro' and "port"=5200 and is_active=1 on connection 'default'.
+2026-08-08 18:45:57 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-08-08 18:45:57', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'notification: in-process delivery registered for http://MacBookPro:5200'); on connection 'default'.
+2026-08-08 18:45:57 DEBUG erickohlenberg api Executing sql SELECT nextval('core.server_node_identity'); on connection 'default'.
+2026-08-08 18:45:58 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-08-08 18:45:57', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Processing ServerNodeLogic put'); on connection 'default'.
+2026-08-08 18:45:58 DEBUG erickohlenberg api Executing sql insert into "core"."server_node" ("id","server_node_type_id","hostname","ip_address","port","username","url","user_domain","os_name","os_version","architecture","registered_at","server_node_status_id","is_active","created_by","last_updated","last_updated_by","txn_id") values (1006,3,'MacBookPro','0.0.0.0',5200,'erickohlenberg','http://MacBookPro:5200','MacBookPro','macOS','24.6.0','aarch64','2026-08-08 18:45:57',2,1,'erickohlenberg','2026-08-08T18:45:58.015104','erickohlenberg',1006); on connection 'default'.
+2026-08-08 18:45:58 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-08-08 18:45:57', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql select * from "core"."server_node" where "hostname"=''MacBookPro'' and "port"=5200 and is_active=1 on connection ''default''.'); on connection 'default'.
+2026-08-08 18:45:58 INFO erickohlenberg api API server registered as ServerNode id 1006 (http://MacBookPro:5200)
+2026-08-08 18:45:58 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-08-08 18:45:57', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql SELECT nextval(''core.server_node_identity''); on connection ''default''.'); on connection 'default'.
+2026-08-08 18:45:58 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-08-08 18:45:58', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql insert into "core"."server_node" ("id","server_node_type_id","hostname","ip_address","port","username","url","user_domain","os_name","os_version","architecture","registered_at","server_node_status_id","is_active","created_by","last_updated","last_updated_by","txn_id") values (1006,3,''MacBookPro'',''0.0.0.0'',5200,''erickohlenberg'',''http://MacBookPro:5200'',''MacBookPro'',''macOS'',''24.6.0'',''aarch64'',''2026-08-08 18:45:57'',2,1,''erickohlenberg'',''2026-08-08T18:45:58.015104'',''erickohlenberg'',1006); on connection ''default''.'); on connection 'default'.
+2026-08-08 18:45:58 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-08-08 18:45:58', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'API server registered as ServerNode id 1006 (http://MacBookPro:5200)'); on connection 'default'.
