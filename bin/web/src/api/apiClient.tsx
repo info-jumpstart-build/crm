@@ -5,7 +5,6 @@
 // token as a Bearer header, the same way AuthorizationMessageHandler does.
 // (.tsx, not .ts: ApiClientProvider below renders JSX.)
 import { createContext, useContext, useMemo, type ReactNode } from "react";
-import { useAuth0 } from "@auth0/auth0-react";
 
 export interface ApiClient {
   // Mirrors HttpClient.BaseAddress -- exposed so callers (e.g. list pages
@@ -18,14 +17,13 @@ export interface ApiClient {
   del(path: string): Promise<void>;
 }
 
-function createApiClient(baseUrl: string, getAccessToken: () => Promise<string>): ApiClient {
+// --noauth: authentication code generation suppressed -- no access token to attach.
+function createApiClient(baseUrl: string): ApiClient {
   async function request<T>(path: string, init?: RequestInit): Promise<T> {
-    const token = await getAccessToken();
     const response = await fetch(`${baseUrl}${path}`, {
       ...init,
       headers: {
         ...(init?.body ? { "Content-Type": "application/json" } : {}),
-        Authorization: `Bearer ${token}`,
         ...(init?.headers ?? {}),
       },
     });
@@ -59,12 +57,7 @@ export function ApiClientProvider({
   apiBaseUrl: string;
   children: ReactNode;
 }) {
-  const { getAccessTokenSilently } = useAuth0();
-
-  const client = useMemo(
-    () => createApiClient(apiBaseUrl, getAccessTokenSilently),
-    [apiBaseUrl, getAccessTokenSilently],
-  );
+  const client = useMemo(() => createApiClient(apiBaseUrl), [apiBaseUrl]);
 
   return <ApiClientContext.Provider value={client}>{children}</ApiClientContext.Provider>;
 }

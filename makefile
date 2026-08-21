@@ -3,11 +3,11 @@ TARGETDIR=./bin/Debug/net9.0
 default: generate
 
 generate:
-	@jumpstart ./crm.csv database-pgsql
-	@jumpstart ./crm.csv server-rust
-	@jumpstart ./crm.csv web-nodejs
-	@jumpstart ./crm.csv tools-rust
-	@jumpstart ./crm.csv test-rust
+	@jumpstart --noauth ./crm.csv database-pgsql
+	@jumpstart --noauth ./crm.csv server-rust
+	@jumpstart --noauth ./crm.csv web-nodejs
+	@jumpstart --noauth ./crm.csv tools-rust
+	@jumpstart --noauth ./crm.csv test-rust
 
 build:
 	@$(MAKE) -C ./gen/server/api

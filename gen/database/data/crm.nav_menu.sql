@@ -16,24 +16,31 @@ SELECT n, n, (SELECT id FROM core.nav_menu WHERE parent_id = 0 AND name = 'Sales
 FROM (SELECT nextval('core.nav_menu_identity') n) t;
         
 INSERT INTO core.nav_menu(id, txn_id, parent_id, ordinal, name, link, is_active, created_by, last_updated, last_updated_by)
-SELECT n, n, (SELECT id FROM core.nav_menu WHERE parent_id = 0 AND name = 'Sales' AND is_active = 1), 2, 'Stage', '/opportunitystage', 1, current_user, now(), current_user
+SELECT n, n, (SELECT id FROM core.nav_menu WHERE parent_id = 0 AND name = 'Sales' AND is_active = 1), 2, 'Opportunity', '/opportunity', 1, current_user, now(), current_user
 FROM (SELECT nextval('core.nav_menu_identity') n) t;
         
 INSERT INTO core.nav_menu(id, txn_id, parent_id, ordinal, name, link, is_active, created_by, last_updated, last_updated_by)
-SELECT n, n, (SELECT id FROM core.nav_menu WHERE parent_id = 0 AND name = 'Sales' AND is_active = 1), 3, 'Opportunity', '/opportunity', 1, current_user, now(), current_user
-FROM (SELECT nextval('core.nav_menu_identity') n) t;
-        
-INSERT INTO core.nav_menu(id, txn_id, parent_id, ordinal, name, link, is_active, created_by, last_updated, last_updated_by)
-SELECT n, n, (SELECT id FROM core.nav_menu WHERE parent_id = 0 AND name = 'Sales' AND is_active = 1), 4, 'Activity Type', '/activitytype', 1, current_user, now(), current_user
-FROM (SELECT nextval('core.nav_menu_identity') n) t;
-        
-INSERT INTO core.nav_menu(id, txn_id, parent_id, ordinal, name, link, is_active, created_by, last_updated, last_updated_by)
-SELECT n, n, (SELECT id FROM core.nav_menu WHERE parent_id = 0 AND name = 'Sales' AND is_active = 1), 5, 'Activity', '/activity', 1, current_user, now(), current_user
+SELECT n, n, (SELECT id FROM core.nav_menu WHERE parent_id = 0 AND name = 'Sales' AND is_active = 1), 3, 'Activity', '/activity', 1, current_user, now(), current_user
 FROM (SELECT nextval('core.nav_menu_identity') n) t;
         
 -- Insert parent menu item
 INSERT INTO core.nav_menu(id, txn_id, parent_id, ordinal, name, link, is_active, created_by, last_updated, last_updated_by)
-SELECT n, n, 0, 1, 'Admin', '', 1, current_user, now(), current_user
+SELECT n, n, 0, 1, 'Reference', '', 1, current_user, now(), current_user
+FROM (SELECT nextval('core.nav_menu_identity') n) t;
+
+-- Insert child menu items for Reference
+    
+INSERT INTO core.nav_menu(id, txn_id, parent_id, ordinal, name, link, is_active, created_by, last_updated, last_updated_by)
+SELECT n, n, (SELECT id FROM core.nav_menu WHERE parent_id = 0 AND name = 'Reference' AND is_active = 1), 0, 'Stage', '/opportunitystage', 1, current_user, now(), current_user
+FROM (SELECT nextval('core.nav_menu_identity') n) t;
+        
+INSERT INTO core.nav_menu(id, txn_id, parent_id, ordinal, name, link, is_active, created_by, last_updated, last_updated_by)
+SELECT n, n, (SELECT id FROM core.nav_menu WHERE parent_id = 0 AND name = 'Reference' AND is_active = 1), 1, 'Activity Type', '/activitytype', 1, current_user, now(), current_user
+FROM (SELECT nextval('core.nav_menu_identity') n) t;
+        
+-- Insert parent menu item
+INSERT INTO core.nav_menu(id, txn_id, parent_id, ordinal, name, link, is_active, created_by, last_updated, last_updated_by)
+SELECT n, n, 0, 2, 'Admin', '', 1, current_user, now(), current_user
 FROM (SELECT nextval('core.nav_menu_identity') n) t;
 
 -- Insert child menu items for Admin
@@ -51,12 +58,12 @@ SELECT n, n, (SELECT id FROM core.nav_menu WHERE parent_id = 0 AND name = 'Admin
 FROM (SELECT nextval('core.nav_menu_identity') n) t;
         
 INSERT INTO core.nav_menu(id, txn_id, parent_id, ordinal, name, link, is_active, created_by, last_updated, last_updated_by)
-SELECT n, n, (SELECT id FROM core.nav_menu WHERE parent_id = 0 AND name = 'Admin' AND is_active = 1), 3, 'Role', '/oprole', 1, current_user, now(), current_user
+SELECT n, n, (SELECT id FROM core.nav_menu WHERE parent_id = 0 AND name = 'Admin' AND is_active = 1), 3, 'Operation Role', '/oprole', 1, current_user, now(), current_user
 FROM (SELECT nextval('core.nav_menu_identity') n) t;
         
 -- Insert parent menu item
 INSERT INTO core.nav_menu(id, txn_id, parent_id, ordinal, name, link, is_active, created_by, last_updated, last_updated_by)
-SELECT n, n, 0, 2, 'System', '', 1, current_user, now(), current_user
+SELECT n, n, 0, 3, 'System', '', 1, current_user, now(), current_user
 FROM (SELECT nextval('core.nav_menu_identity') n) t;
 
 -- Insert child menu items for System

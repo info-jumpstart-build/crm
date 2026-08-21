@@ -1,0 +1,12 @@
+/Users/erickohlenberg/src/jumpstart.build/crm/gen/server/scriptagent/target/debug/deps/script-42d5ac44477ec169.d: /Users/erickohlenberg/src/jumpstart.build/crm/gen/shared/script/lib.rs /Users/erickohlenberg/src/jumpstart.build/crm/gen/shared/script/script_context.core.rs /Users/erickohlenberg/src/jumpstart.build/crm/gen/shared/script/i_script_provider.core.rs /Users/erickohlenberg/src/jumpstart.build/crm/gen/shared/script/rhai_provider.core.rs /Users/erickohlenberg/src/jumpstart.build/crm/gen/shared/script/script_provider_factory.core.rs /Users/erickohlenberg/src/jumpstart.build/crm/gen/shared/script/script_host.core.rs
+
+/Users/erickohlenberg/src/jumpstart.build/crm/gen/server/scriptagent/target/debug/deps/libscript-42d5ac44477ec169.rlib: /Users/erickohlenberg/src/jumpstart.build/crm/gen/shared/script/lib.rs /Users/erickohlenberg/src/jumpstart.build/crm/gen/shared/script/script_context.core.rs /Users/erickohlenberg/src/jumpstart.build/crm/gen/shared/script/i_script_provider.core.rs /Users/erickohlenberg/src/jumpstart.build/crm/gen/shared/script/rhai_provider.core.rs /Users/erickohlenberg/src/jumpstart.build/crm/gen/shared/script/script_provider_factory.core.rs /Users/erickohlenberg/src/jumpstart.build/crm/gen/shared/script/script_host.core.rs
+
+/Users/erickohlenberg/src/jumpstart.build/crm/gen/server/scriptagent/target/debug/deps/libscript-42d5ac44477ec169.rmeta: /Users/erickohlenberg/src/jumpstart.build/crm/gen/shared/script/lib.rs /Users/erickohlenberg/src/jumpstart.build/crm/gen/shared/script/script_context.core.rs /Users/erickohlenberg/src/jumpstart.build/crm/gen/shared/script/i_script_provider.core.rs /Users/erickohlenberg/src/jumpstart.build/crm/gen/shared/script/rhai_provider.core.rs /Users/erickohlenberg/src/jumpstart.build/crm/gen/shared/script/script_provider_factory.core.rs /Users/erickohlenberg/src/jumpstart.build/crm/gen/shared/script/script_host.core.rs
+
+/Users/erickohlenberg/src/jumpstart.build/crm/gen/shared/script/lib.rs:
+/Users/erickohlenberg/src/jumpstart.build/crm/gen/shared/script/script_context.core.rs:
+/Users/erickohlenberg/src/jumpstart.build/crm/gen/shared/script/i_script_provider.core.rs:
+/Users/erickohlenberg/src/jumpstart.build/crm/gen/shared/script/rhai_provider.core.rs:
+/Users/erickohlenberg/src/jumpstart.build/crm/gen/shared/script/script_provider_factory.core.rs:
+/Users/erickohlenberg/src/jumpstart.build/crm/gen/shared/script/script_host.core.rs:

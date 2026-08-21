@@ -30,6 +30,10 @@ pub use activity_type_test::*;
 mod org_test;
 pub use org_test::*;
     
+#[path = "Principal.test.generated.rs"]
+mod principal_test;
+pub use principal_test::*;
+    
 #[path = "Operation.test.generated.rs"]
 mod operation_test;
 pub use operation_test::*;
@@ -98,10 +102,6 @@ pub use server_node_type_test::*;
 mod workflow_type_test;
 pub use workflow_type_test::*;
     
-#[path = "PrincipalStatus.test.generated.rs"]
-mod principal_status_test;
-pub use principal_status_test::*;
-    
 #[path = "Contact.test.generated.rs"]
 mod contact_test;
 pub use contact_test::*;
@@ -110,9 +110,17 @@ pub use contact_test::*;
 mod opportunity_test;
 pub use opportunity_test::*;
     
+#[path = "PrincipalOrg.test.generated.rs"]
+mod principal_org_test;
+pub use principal_org_test::*;
+    
 #[path = "OpRoleMap.test.generated.rs"]
 mod op_role_map_test;
 pub use op_role_map_test::*;
+    
+#[path = "OpRoleMember.test.generated.rs"]
+mod op_role_member_test;
+pub use op_role_member_test::*;
     
 #[path = "Schedule.test.generated.rs"]
 mod schedule_test;
@@ -130,10 +138,6 @@ pub use script_test::*;
 mod server_node_test;
 pub use server_node_test::*;
     
-#[path = "Principal.test.generated.rs"]
-mod principal_test;
-pub use principal_test::*;
-    
 #[path = "Activity.test.generated.rs"]
 mod activity_test;
 pub use activity_test::*;
@@ -145,14 +149,6 @@ pub use event_service_test::*;
 #[path = "Process.test.generated.rs"]
 mod process_test;
 pub use process_test::*;
-    
-#[path = "PrincipalOrg.test.generated.rs"]
-mod principal_org_test;
-pub use principal_org_test::*;
-    
-#[path = "OpRoleMember.test.generated.rs"]
-mod op_role_member_test;
-pub use op_role_member_test::*;
     
 #[path = "Workflow.test.generated.rs"]
 mod workflow_test;
@@ -272,16 +268,16 @@ fn run() -> Result<(), LogicError> {
     OpportunityTest::test_insert()?;
     OpportunityTest::test_update()?;
     
-    Logger::info("Testing Activity");
-    ActivityTest::test_insert()?;
-    ActivityTest::test_update()?;
-    ActivityTest::test_insert()?;
-    ActivityTest::test_update()?;
-    
     Logger::info("Testing PrincipalOrg");
     PrincipalOrgTest::test_insert()?;
     PrincipalOrgTest::test_update()?;
     PrincipalOrgTest::test_insert()?;
     PrincipalOrgTest::test_update()?;
+    
+    Logger::info("Testing Activity");
+    ActivityTest::test_insert()?;
+    ActivityTest::test_update()?;
+    ActivityTest::test_insert()?;
+    ActivityTest::test_update()?;
         Ok(())
 }

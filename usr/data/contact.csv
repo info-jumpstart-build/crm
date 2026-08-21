@@ -1,0 +1,16 @@
+id,customer_id,first_name,last_name,email,phone,title
+200,100,John,Smith,john.smith@acme.example,555-0101,VP of Operations
+201,100,Sarah,Johnson,sarah.johnson@acme.example,555-0102,Procurement Manager
+202,101,Michael,Chen,michael.chen@globex.example,555-0103,CTO
+203,101,Emily,Davis,emily.davis@globex.example,555-0104,IT Director
+204,102,Robert,Wilson,robert.wilson@initech.example,555-0105,CFO
+205,102,Mark,Hall,mark.hall@initech.example,555-0106,Controller
+206,103,Jennifer,Brown,jennifer.brown@umbrella.example,555-0107,Chief Medical Officer
+207,103,David,Martinez,david.martinez@umbrella.example,555-0108,Purchasing Director
+208,104,Lisa,Anderson,lisa.anderson@stark.example,555-0109,VP Engineering
+209,104,James,Taylor,james.taylor@stark.example,555-0110,Head of Procurement
+210,105,Patricia,Thomas,patricia.thomas@wayne.example,555-0111,Operations Manager
+211,106,Christopher,Garcia,christopher.garcia@wonka.example,555-0112,Supply Chain Director
+212,106,Nancy,Rodriguez,nancy.rodriguez@wonka.example,555-0113,CEO
+213,107,Daniel,Lee,daniel.lee@hooli.example,555-0114,VP Sales
+214,107,Karen,Walker,karen.walker@hooli.example,555-0115,IT Manager

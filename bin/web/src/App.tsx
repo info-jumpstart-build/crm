@@ -6,8 +6,17 @@
 // and wires up its generated list/edit pages' imports + <Route>s explicitly.
 import { Routes, Route } from "react-router-dom";
 import MainLayout from "./layout/MainLayout";
-import ProtectedRoute from "./auth/ProtectedRoute";
-import AuthCallback from "./auth/AuthCallback";
+import { Navigate } from "react-router-dom";
+
+// --noauth: authentication code generation suppressed -- these inert
+// stand-ins mean the JSX below (<ProtectedRoute>/<AuthCallback />) needs no
+// further changes: no login gate, and the callback route just bounces home.
+function ProtectedRoute({ children }: { children: any }) {
+  return <>{children}</>;
+}
+function AuthCallback() {
+  return <Navigate to="/" replace />;
+}
 import Home from "./pages/Home";
 // Custom list page for the "workflow" core table -- linked from the nav
 // menu via its own MetaObject.Uri ("core/workflow") instead of the default
@@ -23,6 +32,8 @@ import ListActivityType from "./pages/ListActivityType";
 import EditActivityType from "./pages/EditActivityType";
 import ListOrg from "./pages/ListOrg";
 import EditOrg from "./pages/EditOrg";
+import ListPrincipal from "./pages/ListPrincipal";
+import EditPrincipal from "./pages/EditPrincipal";
 import ListOperation from "./pages/ListOperation";
 import EditOperation from "./pages/EditOperation";
 import ListOpRole from "./pages/ListOpRole";
@@ -57,14 +68,16 @@ import ListServerNodeType from "./pages/ListServerNodeType";
 import EditServerNodeType from "./pages/EditServerNodeType";
 import ListWorkflowType from "./pages/ListWorkflowType";
 import EditWorkflowType from "./pages/EditWorkflowType";
-import ListPrincipalStatus from "./pages/ListPrincipalStatus";
-import EditPrincipalStatus from "./pages/EditPrincipalStatus";
 import ListContact from "./pages/ListContact";
 import EditContact from "./pages/EditContact";
 import ListOpportunity from "./pages/ListOpportunity";
 import EditOpportunity from "./pages/EditOpportunity";
+import ListPrincipalOrg from "./pages/ListPrincipalOrg";
+import EditPrincipalOrg from "./pages/EditPrincipalOrg";
 import ListOpRoleMap from "./pages/ListOpRoleMap";
 import EditOpRoleMap from "./pages/EditOpRoleMap";
+import ListOpRoleMember from "./pages/ListOpRoleMember";
+import EditOpRoleMember from "./pages/EditOpRoleMember";
 import ListSchedule from "./pages/ListSchedule";
 import EditSchedule from "./pages/EditSchedule";
 import ListSql from "./pages/ListSql";
@@ -73,18 +86,12 @@ import ListScript from "./pages/ListScript";
 import EditScript from "./pages/EditScript";
 import ListServerNode from "./pages/ListServerNode";
 import EditServerNode from "./pages/EditServerNode";
-import ListPrincipal from "./pages/ListPrincipal";
-import EditPrincipal from "./pages/EditPrincipal";
 import ListActivity from "./pages/ListActivity";
 import EditActivity from "./pages/EditActivity";
 import ListEventService from "./pages/ListEventService";
 import EditEventService from "./pages/EditEventService";
 import ListProcess from "./pages/ListProcess";
 import EditProcess from "./pages/EditProcess";
-import ListPrincipalOrg from "./pages/ListPrincipalOrg";
-import EditPrincipalOrg from "./pages/EditPrincipalOrg";
-import ListOpRoleMember from "./pages/ListOpRoleMember";
-import EditOpRoleMember from "./pages/EditOpRoleMember";
 import ListWorkflow from "./pages/ListWorkflow";
 import EditWorkflow from "./pages/EditWorkflow";
 import ListExecLog from "./pages/ListExecLog";
@@ -118,6 +125,10 @@ export default function App() {
                 <Route path="/org" element={<ListOrg />} />
                 <Route path="/edit-org" element={<EditOrg />} />
                 <Route path="/edit-org/:id" element={<EditOrg />} />
+          
+                <Route path="/principal" element={<ListPrincipal />} />
+                <Route path="/edit-principal" element={<EditPrincipal />} />
+                <Route path="/edit-principal/:id" element={<EditPrincipal />} />
           
                 <Route path="/operation" element={<ListOperation />} />
                 <Route path="/edit-operation" element={<EditOperation />} />
@@ -187,10 +198,6 @@ export default function App() {
                 <Route path="/edit-workflowtype" element={<EditWorkflowType />} />
                 <Route path="/edit-workflowtype/:id" element={<EditWorkflowType />} />
           
-                <Route path="/principalstatus" element={<ListPrincipalStatus />} />
-                <Route path="/edit-principalstatus" element={<EditPrincipalStatus />} />
-                <Route path="/edit-principalstatus/:id" element={<EditPrincipalStatus />} />
-          
                 <Route path="/contact" element={<ListContact />} />
                 <Route path="/edit-contact" element={<EditContact />} />
                 <Route path="/edit-contact/:id" element={<EditContact />} />
@@ -199,9 +206,17 @@ export default function App() {
                 <Route path="/edit-opportunity" element={<EditOpportunity />} />
                 <Route path="/edit-opportunity/:id" element={<EditOpportunity />} />
           
+                <Route path="/principalorg" element={<ListPrincipalOrg />} />
+                <Route path="/edit-principalorg" element={<EditPrincipalOrg />} />
+                <Route path="/edit-principalorg/:id" element={<EditPrincipalOrg />} />
+          
                 <Route path="/oprolemap" element={<ListOpRoleMap />} />
                 <Route path="/edit-oprolemap" element={<EditOpRoleMap />} />
                 <Route path="/edit-oprolemap/:id" element={<EditOpRoleMap />} />
+          
+                <Route path="/oprolemember" element={<ListOpRoleMember />} />
+                <Route path="/edit-oprolemember" element={<EditOpRoleMember />} />
+                <Route path="/edit-oprolemember/:id" element={<EditOpRoleMember />} />
           
                 <Route path="/schedule" element={<ListSchedule />} />
                 <Route path="/edit-schedule" element={<EditSchedule />} />
@@ -219,10 +234,6 @@ export default function App() {
                 <Route path="/edit-servernode" element={<EditServerNode />} />
                 <Route path="/edit-servernode/:id" element={<EditServerNode />} />
           
-                <Route path="/principal" element={<ListPrincipal />} />
-                <Route path="/edit-principal" element={<EditPrincipal />} />
-                <Route path="/edit-principal/:id" element={<EditPrincipal />} />
-          
                 <Route path="/activity" element={<ListActivity />} />
                 <Route path="/edit-activity" element={<EditActivity />} />
                 <Route path="/edit-activity/:id" element={<EditActivity />} />
@@ -234,14 +245,6 @@ export default function App() {
                 <Route path="/process" element={<ListProcess />} />
                 <Route path="/edit-process" element={<EditProcess />} />
                 <Route path="/edit-process/:id" element={<EditProcess />} />
-          
-                <Route path="/principalorg" element={<ListPrincipalOrg />} />
-                <Route path="/edit-principalorg" element={<EditPrincipalOrg />} />
-                <Route path="/edit-principalorg/:id" element={<EditPrincipalOrg />} />
-          
-                <Route path="/oprolemember" element={<ListOpRoleMember />} />
-                <Route path="/edit-oprolemember" element={<EditOpRoleMember />} />
-                <Route path="/edit-oprolemember/:id" element={<EditOpRoleMember />} />
           
                 <Route path="/workflow" element={<ListWorkflow />} />
                 <Route path="/edit-workflow" element={<EditWorkflow />} />

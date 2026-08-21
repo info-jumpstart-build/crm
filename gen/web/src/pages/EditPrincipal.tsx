@@ -15,7 +15,7 @@ export interface Principal {
   last_name: string;
   username: string;
   email: string;
-  principal_status_id: number;
+  enabled: number;
   created_date: string;
   last_login_date: string;
   is_active: number;
@@ -77,7 +77,7 @@ const FORM_FIELDS: FormField[] = [
   { key: "last_name", label: "Last", kind: "string", fkVar: "", isGlobal: false, isId: false },
   { key: "username", label: "Username", kind: "string", fkVar: "", isGlobal: false, isId: false },
   { key: "email", label: "Email", kind: "string", fkVar: "", isGlobal: false, isId: false },
-  { key: "principal_status_id", label: "Status", kind: "enum", fkVar: "principalstatus", isGlobal: false, isId: false },
+  { key: "enabled", label: "Enabled", kind: "number", fkVar: "", isGlobal: false, isId: false },
   { key: "created_date", label: "Created", kind: "date", fkVar: "", isGlobal: false, isId: false },
   { key: "last_login_date", label: "Last Login", kind: "date", fkVar: "", isGlobal: false, isId: false },
   { key: "is_active", label: "Active", kind: "number", fkVar: "", isGlobal: true, isId: false },
@@ -93,6 +93,7 @@ const OWN_COLUMNS: DataTableColumn[] = [
   { key: "last_name", label: "Last" },
   { key: "username", label: "Username" },
   { key: "email", label: "Email" },
+  { key: "enabled", label: "Enabled" },
   { key: "created_date", label: "Created" },
   { key: "last_login_date", label: "Last Login" },
   { key: "is_active", label: "Active" },
@@ -317,7 +318,7 @@ export default function EditPrincipal() {
     navigate(returnUrl ?? "/principal");
   }
 
-  const rwkString = [formData.email]
+  const rwkString = [formData.email, formData.enabled]
     .filter((v) => v !== null && v !== undefined && v !== "")
     .join(" ");
 
@@ -468,11 +469,11 @@ export default function EditPrincipal() {
     },
 
     {
-      title: "Role",
+      title: "Operation Role",
       content: (
         <div className="mt-3">
           <div className="alert alert-info">
-            Role mapped: {oprole_op_role_Checked.size} of{" "}
+            Operation Role mapped: {oprole_op_role_Checked.size} of{" "}
             {oprole_op_role_Options?.length ?? 0}
           </div>
           {(oprole_op_role_Options ?? []).map((option) => (

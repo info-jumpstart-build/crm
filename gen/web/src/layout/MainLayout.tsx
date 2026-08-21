@@ -3,11 +3,9 @@
 // and hands the currently-selected parent down to <NavMenu> for the sidebar.
 import { useEffect, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth0 } from "@auth0/auth0-react";
 import { useApiClient } from "../api/apiClient";
 import type { NavMenu as NavMenuItem } from "../types/NavMenu";
 import NavMenu from "./NavMenu";
-import LoginDisplay from "../auth/LoginDisplay";
 import "./MainLayout.css";
 
 interface MainLayoutProps {
@@ -16,7 +14,9 @@ interface MainLayoutProps {
 
 export default function MainLayout({ children }: MainLayoutProps) {
   const navigate = useNavigate();
-  const { isAuthenticated } = useAuth0();
+  // --noauth: authentication code generation suppressed -- there is no login
+  // gate, so the menu always loads and this stays true.
+  const isAuthenticated = true;
   const api = useApiClient();
 
   // Typed via the initial value's "as" cast rather than useState<T>(...) --
@@ -101,7 +101,6 @@ export default function MainLayout({ children }: MainLayoutProps) {
             )}
           </nav>
 
-          <LoginDisplay />
         </div>
 
         <article className="content px-4">{children}</article>

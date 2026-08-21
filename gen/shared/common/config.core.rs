@@ -193,24 +193,6 @@ impl Config {
         Self::db_connection_for(&Self::current_data_source())
     }
 
-    /// This service's fixed listening port (`"api"`, `"scheduler"`, or
-    /// `"scriptagent"`), from the `servers` section of `~/.<namespace>.json`.
-    /// `None` when the section, the service's entry, or its `port` is absent,
-    /// empty, or not a valid port number -- callers should then fall back to
-    /// scanning the service's default port range, as before this setting
-    /// existed.
-    pub fn server_port(service: &str) -> Option<u16> {
-        let cfg = Self::load_namespace_config();
-        cfg.servers.get(service).and_then(|s| {
-            let trimmed = s.port.trim();
-            if trimmed.is_empty() {
-                None
-            } else {
-                trimmed.parse::<u16>().ok()
-            }
-        })
-    }
-
     /// Best-effort read of the `loglevel` / `logwriters` settings from the
     /// namespace config file. Returns `(level, writers)`, either of which may be
     /// `None`. Never panics and never logs — it is called from the Logger during
@@ -230,6 +212,24 @@ impl Config {
             }
         }
         (None, None)
+    }
+
+    /// This service's fixed listening port (`"api"`, `"scheduler"`, or
+    /// `"scriptagent"`), from the `servers` section of `~/.<namespace>.json`.
+    /// `None` when the section, the service's entry, or its `port` is absent,
+    /// empty, or not a valid port number -- callers should then fall back to
+    /// scanning the service's default port range, as before this setting
+    /// existed.
+    pub fn server_port(service: &str) -> Option<u16> {
+        let cfg = Self::load_namespace_config();
+        cfg.servers.get(service).and_then(|s| {
+            let trimmed = s.port.trim();
+            if trimmed.is_empty() {
+                None
+            } else {
+                trimmed.parse::<u16>().ok()
+            }
+        })
     }
 
     /// This service's own inbound Auth0 settings (tenant domain + this

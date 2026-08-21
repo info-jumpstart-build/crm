@@ -1,0 +1,11 @@
+id,customer_id,name,stage_id,amount,close_date
+300,100,Enterprise Software License,102,150000,2026-09-15
+301,100,Annual Support Renewal,104,45000,2026-08-05
+302,101,Cloud Migration Project,103,320000,2026-09-20
+303,102,Financial Systems Upgrade,100,85000,2026-11-15
+304,103,Medical Records Platform,101,275000,2026-09-30
+305,104,Manufacturing Automation Suite,102,540000,2026-10-20
+306,105,Fleet Management System,105,120000,2026-07-30
+307,106,Retail POS Integration,103,95000,2026-09-10
+308,107,Sales Analytics Platform,100,210000,2026-12-01
+309,104,Predictive Maintenance Add-on,104,68000,2026-07-10
