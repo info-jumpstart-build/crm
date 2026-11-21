@@ -151,8 +151,8 @@ export default function ListPrincipalStatus() {
 
   return (
     <>
-      <h1>Server Node Status</h1>
-      <p>This page demonstrates fetching Server Node Status data from the server.</p>
+      <h1>Principal Status</h1>
+      <p>This page demonstrates fetching Principal Status data from the server.</p>
 
       <DataTable data={list} columns={columns} showActions showAddButton onEdit={onEdit} onAdd={onAdd} />
     </>

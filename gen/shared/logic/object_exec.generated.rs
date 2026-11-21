@@ -27,8 +27,6 @@ pub fn object_exec(
         
         "org" => crate::OrgLogic::exec(method, ctx),
         
-        "principal" => crate::PrincipalLogic::exec(method, ctx),
-        
         "operation" => crate::OperationLogic::exec(method, ctx),
         
         "oprole" | "op_role" => crate::OpRoleLogic::exec(method, ctx),
@@ -63,15 +61,13 @@ pub fn object_exec(
         
         "workflowtype" | "workflow_type" => crate::WorkflowTypeLogic::exec(method, ctx),
         
+        "principalstatus" | "principal_status" => crate::PrincipalStatusLogic::exec(method, ctx),
+        
         "contact" => crate::ContactLogic::exec(method, ctx),
         
         "opportunity" => crate::OpportunityLogic::exec(method, ctx),
         
-        "principalorg" | "principal_org" => crate::PrincipalOrgLogic::exec(method, ctx),
-        
         "oprolemap" | "op_role_map" => crate::OpRoleMapLogic::exec(method, ctx),
-        
-        "oprolemember" | "op_role_member" => crate::OpRoleMemberLogic::exec(method, ctx),
         
         "schedule" => crate::ScheduleLogic::exec(method, ctx),
         
@@ -81,11 +77,17 @@ pub fn object_exec(
         
         "servernode" | "server_node" => crate::ServerNodeLogic::exec(method, ctx),
         
+        "principal" => crate::PrincipalLogic::exec(method, ctx),
+        
         "activity" => crate::ActivityLogic::exec(method, ctx),
         
         "eventservice" | "event_service" => crate::EventServiceLogic::exec(method, ctx),
         
         "process" => crate::ProcessLogic::exec(method, ctx),
+        
+        "principalorg" | "principal_org" => crate::PrincipalOrgLogic::exec(method, ctx),
+        
+        "oprolemember" | "op_role_member" => crate::OpRoleMemberLogic::exec(method, ctx),
         
         "workflow" => crate::WorkflowLogic::exec(method, ctx),
         
@@ -112,8 +114,6 @@ pub fn object_exec_unchecked(
         "activitytype" | "activity_type" => crate::ActivityTypeLogic::exec_unchecked(method, ctx),
         
         "org" => crate::OrgLogic::exec_unchecked(method, ctx),
-        
-        "principal" => crate::PrincipalLogic::exec_unchecked(method, ctx),
         
         "operation" => crate::OperationLogic::exec_unchecked(method, ctx),
         
@@ -149,15 +149,13 @@ pub fn object_exec_unchecked(
         
         "workflowtype" | "workflow_type" => crate::WorkflowTypeLogic::exec_unchecked(method, ctx),
         
+        "principalstatus" | "principal_status" => crate::PrincipalStatusLogic::exec_unchecked(method, ctx),
+        
         "contact" => crate::ContactLogic::exec_unchecked(method, ctx),
         
         "opportunity" => crate::OpportunityLogic::exec_unchecked(method, ctx),
         
-        "principalorg" | "principal_org" => crate::PrincipalOrgLogic::exec_unchecked(method, ctx),
-        
         "oprolemap" | "op_role_map" => crate::OpRoleMapLogic::exec_unchecked(method, ctx),
-        
-        "oprolemember" | "op_role_member" => crate::OpRoleMemberLogic::exec_unchecked(method, ctx),
         
         "schedule" => crate::ScheduleLogic::exec_unchecked(method, ctx),
         
@@ -167,11 +165,17 @@ pub fn object_exec_unchecked(
         
         "servernode" | "server_node" => crate::ServerNodeLogic::exec_unchecked(method, ctx),
         
+        "principal" => crate::PrincipalLogic::exec_unchecked(method, ctx),
+        
         "activity" => crate::ActivityLogic::exec_unchecked(method, ctx),
         
         "eventservice" | "event_service" => crate::EventServiceLogic::exec_unchecked(method, ctx),
         
         "process" => crate::ProcessLogic::exec_unchecked(method, ctx),
+        
+        "principalorg" | "principal_org" => crate::PrincipalOrgLogic::exec_unchecked(method, ctx),
+        
+        "oprolemember" | "op_role_member" => crate::OpRoleMemberLogic::exec_unchecked(method, ctx),
         
         "workflow" => crate::WorkflowLogic::exec_unchecked(method, ctx),
         

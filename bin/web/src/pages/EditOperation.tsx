@@ -401,11 +401,11 @@ export default function EditOperation() {
   const childTabs: TabItem[] = [
 
     {
-      title: "Operation Role",
+      title: "Role",
       content: (
         <div className="mt-3">
           <div className="alert alert-info">
-            Operation Role mapped: {oprole_op_role_Checked.size} of{" "}
+            Role mapped: {oprole_op_role_Checked.size} of{" "}
             {oprole_op_role_Options?.length ?? 0}
           </div>
           {(oprole_op_role_Options ?? []).map((option) => (

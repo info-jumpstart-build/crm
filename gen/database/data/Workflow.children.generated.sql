@@ -9,7 +9,7 @@
 
         
 -- Child relationship: Process (workflow)
-INSERT INTO core.sql (id, txn_id, name, sql_text, description, last_updated, last_updated_by, is_active, data_source_id)
+INSERT INTO core.sql (id, txn_id, name, sql_text, description, created_by, last_updated, last_updated_by, is_active, data_source_id)
 SELECT n, n,
     'core.workflow-children-execlog-workflow',
     'SELECT
@@ -33,6 +33,7 @@ SELECT n, n,
     WHERE core.exec_log.workflow_id = ^(id) AND core.exec_log.is_active = 1
     ORDER BY core.exec_log.id;',
     'Select all Process records for Workflow with related Workflow information',
+    CURRENT_USER,
     NOW(),
     CURRENT_USER,
     1,
@@ -41,7 +42,7 @@ FROM (SELECT nextval('core.sql_identity') n) t;
 
             
 -- Child relationship: Parent (parent)
-INSERT INTO core.sql (id, txn_id, name, sql_text, description, last_updated, last_updated_by, is_active, data_source_id)
+INSERT INTO core.sql (id, txn_id, name, sql_text, description, created_by, last_updated, last_updated_by, is_active, data_source_id)
 SELECT n, n,
     'core.workflow-children-workflow-parent',
     'SELECT
@@ -83,6 +84,7 @@ SELECT n, n,
     WHERE core.workflow.parent_id = ^(id) AND core.workflow.is_active = 1
     ORDER BY core.workflow.id;',
     'Select all Parent records for Workflow with related WorkflowType, Workflow, ServerNode, Process, ExecStatus, Schedule, OnFailure information',
+    CURRENT_USER,
     NOW(),
     CURRENT_USER,
     1,

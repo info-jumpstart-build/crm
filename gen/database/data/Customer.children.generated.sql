@@ -9,7 +9,7 @@
 
         
 -- Child relationship: Customer (customer)
-INSERT INTO core.sql (id, txn_id, name, sql_text, description, last_updated, last_updated_by, is_active, data_source_id)
+INSERT INTO core.sql (id, txn_id, name, sql_text, description, created_by, last_updated, last_updated_by, is_active, data_source_id)
 SELECT n, n,
     'app.customer-children-contact-customer',
     'SELECT
@@ -31,6 +31,7 @@ SELECT n, n,
     WHERE app.contact.customer_id = ^(id) AND app.contact.is_active = 1
     ORDER BY app.contact.id;',
     'Select all Customer records for Customer with related Customer information',
+    CURRENT_USER,
     NOW(),
     CURRENT_USER,
     1,
@@ -39,7 +40,7 @@ FROM (SELECT nextval('core.sql_identity') n) t;
 
             
 -- Child relationship: Customer (customer)
-INSERT INTO core.sql (id, txn_id, name, sql_text, description, last_updated, last_updated_by, is_active, data_source_id)
+INSERT INTO core.sql (id, txn_id, name, sql_text, description, created_by, last_updated, last_updated_by, is_active, data_source_id)
 SELECT n, n,
     'app.customer-children-opportunity-customer',
     'SELECT
@@ -62,6 +63,7 @@ SELECT n, n,
     WHERE app.opportunity.customer_id = ^(id) AND app.opportunity.is_active = 1
     ORDER BY app.opportunity.id;',
     'Select all Customer records for Customer with related Customer, OpportunityStage information',
+    CURRENT_USER,
     NOW(),
     CURRENT_USER,
     1,

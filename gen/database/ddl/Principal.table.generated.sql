@@ -1,18 +1,18 @@
 
 
 CREATE TABLE core.principal (
-		id BIGINT ,
+		id BIGINT  not null,
 		first_name VARCHAR(50) ,
 		last_name VARCHAR(50) ,
-		username VARCHAR(50) ,
-		email VARCHAR(100) ,
-		enabled INTEGER ,
+		username VARCHAR(50)  not null,
+		email VARCHAR(100)  not null,
+		principal_status_id INTEGER  not null,
 		created_date TIMESTAMP ,
 		last_login_date TIMESTAMP ,
-		is_active integer ,
-		created_by varchar(50) ,
-		last_updated timestamp ,
-		last_updated_by varchar(50) ,
-		txn_id bigint PRIMARY KEY
+		is_active integer  not null,
+		created_by varchar(50)  not null,
+		last_updated timestamp  not null,
+		last_updated_by varchar(50)  not null,
+		txn_id bigint PRIMARY KEY not null
 );
 CREATE INDEX ON core.principal (id, is_active);

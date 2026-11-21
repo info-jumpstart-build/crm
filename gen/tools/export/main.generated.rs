@@ -24,7 +24,6 @@ const TABLES: &[&str] = &[
     "opportunitystage",
     "activitytype",
     "org",
-    "principal",
     "operation",
     "oprole",
     "cronevery",
@@ -42,18 +41,20 @@ const TABLES: &[&str] = &[
     "scripttype",
     "servernodetype",
     "workflowtype",
+    "principalstatus",
     "contact",
     "opportunity",
-    "principalorg",
     "oprolemap",
-    "oprolemember",
     "schedule",
     "sql",
     "script",
     "servernode",
+    "principal",
     "activity",
     "eventservice",
     "process",
+    "principalorg",
+    "oprolemember",
     "workflow",
     "execlog",
 ];
@@ -114,7 +115,6 @@ fn export_table(table: &str, output: &str) -> Result<usize, String> {
         "opportunitystage" => export_object::<domain::opportunity_stage::OpportunityStage>(output),
         "activitytype" => export_object::<domain::activity_type::ActivityType>(output),
         "org" => export_object::<domain::org::Org>(output),
-        "principal" => export_object::<domain::principal::Principal>(output),
         "operation" => export_object::<domain::operation::Operation>(output),
         "oprole" => export_object::<domain::op_role::OpRole>(output),
         "cronevery" => export_object::<domain::cron_every::CronEvery>(output),
@@ -132,18 +132,20 @@ fn export_table(table: &str, output: &str) -> Result<usize, String> {
         "scripttype" => export_object::<domain::script_type::ScriptType>(output),
         "servernodetype" => export_object::<domain::server_node_type::ServerNodeType>(output),
         "workflowtype" => export_object::<domain::workflow_type::WorkflowType>(output),
+        "principalstatus" => export_object::<domain::principal_status::PrincipalStatus>(output),
         "contact" => export_object::<domain::contact::Contact>(output),
         "opportunity" => export_object::<domain::opportunity::Opportunity>(output),
-        "principalorg" => export_object::<domain::principal_org::PrincipalOrg>(output),
         "oprolemap" => export_object::<domain::op_role_map::OpRoleMap>(output),
-        "oprolemember" => export_object::<domain::op_role_member::OpRoleMember>(output),
         "schedule" => export_object::<domain::schedule::Schedule>(output),
         "sql" => export_object::<domain::sql::Sql>(output),
         "script" => export_object::<domain::script::Script>(output),
         "servernode" => export_object::<domain::server_node::ServerNode>(output),
+        "principal" => export_object::<domain::principal::Principal>(output),
         "activity" => export_object::<domain::activity::Activity>(output),
         "eventservice" => export_object::<domain::event_service::EventService>(output),
         "process" => export_object::<domain::process::Process>(output),
+        "principalorg" => export_object::<domain::principal_org::PrincipalOrg>(output),
+        "oprolemember" => export_object::<domain::op_role_member::OpRoleMember>(output),
         "workflow" => export_object::<domain::workflow::Workflow>(output),
         "execlog" => export_object::<domain::exec_log::ExecLog>(output),
         _ => Err(format!("Unknown table '{}'", table)),
@@ -158,8 +160,26 @@ fn export_object<T: DomainObject + Default>(output: &str) -> Result<usize, Strin
     let qualified = probe.base().table_name.clone();
     let columns: Vec<&'static str> = T::columns().iter().map(|c| c.name).collect();
 
-    let rows = DBPersist::select(&format!("SELECT * FROM {}", qualified), "default")
-        .map_err(|e| e.to_string())?;
+    // MONEY columns are cast to numeric and re-aliased to their own name --
+    // the `postgres` crate's row decoder (db_connection.core.rs) has no
+    // FromSql path for Postgres's `money` wire type and panics on it (same
+    // fix as template.query.generated.sql.cshtml / templateLogic.generated.rs.cshtml).
+    let select_list: Vec<String> = T::columns()
+        .iter()
+        .map(|c| {
+            if c.data_type.eq_ignore_ascii_case("money") {
+                format!("{}::numeric AS {}", c.name, c.name)
+            } else {
+                c.name.to_string()
+            }
+        })
+        .collect();
+
+    let rows = DBPersist::select(
+        &format!("SELECT {} FROM {}", select_list.join(", "), qualified),
+        "default",
+    )
+    .map_err(|e| e.to_string())?;
 
     let mut writer = csv::Writer::from_path(output).map_err(|e| e.to_string())?;
     writer.write_record(&columns).map_err(|e| e.to_string())?;

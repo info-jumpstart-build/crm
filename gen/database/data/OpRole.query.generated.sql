@@ -8,7 +8,7 @@
 -- =====================================
 
 
-INSERT INTO core.sql (id, txn_id, name, sql_text, description, last_updated, last_updated_by, is_active, data_source_id)
+INSERT INTO core.sql (id, txn_id, name, sql_text, description, created_by, last_updated, last_updated_by, is_active, data_source_id)
 SELECT n, n,
     'core.op_role-select',
     'SELECT
@@ -23,13 +23,14 @@ SELECT n, n,
     WHERE core.op_role.is_active = 1
     ORDER BY core.op_role.id;',
     'Select all OpRole records with related  information',
+    CURRENT_USER,
     NOW(),
     CURRENT_USER,
     1,
     (SELECT id FROM core.data_source WHERE name = 'default' AND is_active = 1)
 FROM (SELECT nextval('core.sql_identity') n) t;
 
-INSERT INTO core.sql (id, txn_id, name, sql_text, description, last_updated, last_updated_by, is_active, data_source_id)
+INSERT INTO core.sql (id, txn_id, name, sql_text, description, created_by, last_updated, last_updated_by, is_active, data_source_id)
 SELECT n, n,
     'core.op_role-get',
     'SELECT
@@ -43,13 +44,14 @@ SELECT n, n,
     FROM core.op_role
     WHERE core.op_role.id = ^(id) AND core.op_role.is_active = 1;',
     'Select single OpRole record by ID with related  information',
+    CURRENT_USER,
     NOW(),
     CURRENT_USER,
     1,
     (SELECT id FROM core.data_source WHERE name = 'default' AND is_active = 1)
 FROM (SELECT nextval('core.sql_identity') n) t;
 
-INSERT INTO core.sql (id, txn_id, name, sql_text, description, last_updated, last_updated_by, is_active, data_source_id)
+INSERT INTO core.sql (id, txn_id, name, sql_text, description, created_by, last_updated, last_updated_by, is_active, data_source_id)
 SELECT n, n,
     'core.op_role-get-by-rwk',
     'SELECT
@@ -63,21 +65,29 @@ SELECT n, n,
     FROM core.op_role
     WHERE op_role.name = ^(name) AND core.op_role.is_active = 1;',
     'Select single OpRole record by RWK columns with related  information',
+    CURRENT_USER,
     NOW(),
     CURRENT_USER,
     1,
     (SELECT id FROM core.data_source WHERE name = 'default' AND is_active = 1)
 FROM (SELECT nextval('core.sql_identity') n) t;
 
-INSERT INTO core.sql (id, txn_id, name, sql_text, description, last_updated, last_updated_by, is_active, data_source_id)
+INSERT INTO core.sql (id, txn_id, name, sql_text, description, created_by, last_updated, last_updated_by, is_active, data_source_id)
 SELECT n, n,
     'core.op_role-get-history',
     'SELECT
-        core.op_role.*
+        core.op_role.id,
+            op_role.name,
+            op_role.is_active,
+            op_role.created_by,
+            op_role.last_updated,
+            op_role.last_updated_by,
+            op_role.txn_id
     FROM core.op_role
     WHERE core.op_role.id = ^(id)
     ORDER BY core.op_role.txn_id DESC;',
     'Select all history records for OpRole by id, ordered newest first',
+    CURRENT_USER,
     NOW(),
     CURRENT_USER,
     1,

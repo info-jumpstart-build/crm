@@ -1,14 +1,14 @@
 
 
 CREATE TABLE core.script (
-		id BIGINT ,
-		name VARCHAR(255) ,
-		source VARCHAR(4096) ,
-		script_type_id BIGINT ,
-		is_active integer ,
-		created_by varchar(50) ,
-		last_updated timestamp ,
-		last_updated_by varchar(50) ,
-		txn_id bigint PRIMARY KEY
+		id BIGINT  not null,
+		name VARCHAR(255)  not null,
+		source VARCHAR(4096)  not null,
+		script_type_id BIGINT  not null,
+		is_active integer  not null,
+		created_by varchar(50)  not null,
+		last_updated timestamp  not null,
+		last_updated_by varchar(50)  not null,
+		txn_id bigint PRIMARY KEY not null
 );
 CREATE INDEX ON core.script (id, is_active);

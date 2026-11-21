@@ -9,7 +9,7 @@
 
         
 -- Child relationship: Parent Menu ID (parent)
-INSERT INTO core.sql (id, txn_id, name, sql_text, description, last_updated, last_updated_by, is_active, data_source_id)
+INSERT INTO core.sql (id, txn_id, name, sql_text, description, created_by, last_updated, last_updated_by, is_active, data_source_id)
 SELECT n, n,
     'core.nav_menu-children-navmenu-parent',
     'SELECT
@@ -29,6 +29,7 @@ SELECT n, n,
     WHERE core.nav_menu.parent_id = ^(id) AND core.nav_menu.is_active = 1
     ORDER BY core.nav_menu.id;',
     'Select all Parent Menu ID records for NavMenu with related NavMenu information',
+    CURRENT_USER,
     NOW(),
     CURRENT_USER,
     1,

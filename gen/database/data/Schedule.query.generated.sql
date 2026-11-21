@@ -8,7 +8,7 @@
 -- =====================================
 
 
-INSERT INTO core.sql (id, txn_id, name, sql_text, description, last_updated, last_updated_by, is_active, data_source_id)
+INSERT INTO core.sql (id, txn_id, name, sql_text, description, created_by, last_updated, last_updated_by, is_active, data_source_id)
 SELECT n, n,
     'core.schedule-select',
     'SELECT
@@ -44,13 +44,14 @@ SELECT n, n,
     WHERE core.schedule.is_active = 1
     ORDER BY core.schedule.id;',
     'Select all Schedule records with related CronEvery, CronMinute, CronHour, CronDom, CronMonth, CronDow information',
+    CURRENT_USER,
     NOW(),
     CURRENT_USER,
     1,
     (SELECT id FROM core.data_source WHERE name = 'default' AND is_active = 1)
 FROM (SELECT nextval('core.sql_identity') n) t;
 
-INSERT INTO core.sql (id, txn_id, name, sql_text, description, last_updated, last_updated_by, is_active, data_source_id)
+INSERT INTO core.sql (id, txn_id, name, sql_text, description, created_by, last_updated, last_updated_by, is_active, data_source_id)
 SELECT n, n,
     'core.schedule-get',
     'SELECT
@@ -85,13 +86,14 @@ SELECT n, n,
         LEFT JOIN core.cron_dow cron_dow ON schedule.cron_dow_id = cron_dow.id AND cron_dow.is_active = 1
     WHERE core.schedule.id = ^(id) AND core.schedule.is_active = 1;',
     'Select single Schedule record by ID with related CronEvery, CronMinute, CronHour, CronDom, CronMonth, CronDow information',
+    CURRENT_USER,
     NOW(),
     CURRENT_USER,
     1,
     (SELECT id FROM core.data_source WHERE name = 'default' AND is_active = 1)
 FROM (SELECT nextval('core.sql_identity') n) t;
 
-INSERT INTO core.sql (id, txn_id, name, sql_text, description, last_updated, last_updated_by, is_active, data_source_id)
+INSERT INTO core.sql (id, txn_id, name, sql_text, description, created_by, last_updated, last_updated_by, is_active, data_source_id)
 SELECT n, n,
     'core.schedule-get-by-rwk',
     'SELECT
@@ -126,21 +128,38 @@ SELECT n, n,
         LEFT JOIN core.cron_dow cron_dow ON schedule.cron_dow_id = cron_dow.id AND cron_dow.is_active = 1
     WHERE schedule.name = ^(name) AND core.schedule.is_active = 1;',
     'Select single Schedule record by RWK columns with related CronEvery, CronMinute, CronHour, CronDom, CronMonth, CronDow information',
+    CURRENT_USER,
     NOW(),
     CURRENT_USER,
     1,
     (SELECT id FROM core.data_source WHERE name = 'default' AND is_active = 1)
 FROM (SELECT nextval('core.sql_identity') n) t;
 
-INSERT INTO core.sql (id, txn_id, name, sql_text, description, last_updated, last_updated_by, is_active, data_source_id)
+INSERT INTO core.sql (id, txn_id, name, sql_text, description, created_by, last_updated, last_updated_by, is_active, data_source_id)
 SELECT n, n,
     'core.schedule-get-history',
     'SELECT
-        core.schedule.*
+        core.schedule.id,
+            schedule.name,
+            schedule.cron_every_id,
+            schedule.cron_minute_id,
+            schedule.cron_hour_id,
+            schedule.cron_dom_id,
+            schedule.cron_month_id,
+            schedule.cron_dow_id,
+            schedule.schedule_label,
+            schedule.next_run_time,
+            schedule.last_run_time,
+            schedule.is_active,
+            schedule.created_by,
+            schedule.last_updated,
+            schedule.last_updated_by,
+            schedule.txn_id
     FROM core.schedule
     WHERE core.schedule.id = ^(id)
     ORDER BY core.schedule.txn_id DESC;',
     'Select all history records for Schedule by id, ordered newest first',
+    CURRENT_USER,
     NOW(),
     CURRENT_USER,
     1,

@@ -1,12 +1,12 @@
 
 
 CREATE TABLE core.principal_status (
-		id BIGINT ,
-		name VARCHAR(255) ,
-		is_active integer ,
-		created_by varchar(50) ,
-		last_updated timestamp ,
-		last_updated_by varchar(50) ,
-		txn_id bigint PRIMARY KEY
+		id BIGINT  not null,
+		name VARCHAR(255)  not null,
+		is_active integer  not null,
+		created_by varchar(50)  not null,
+		last_updated timestamp  not null,
+		last_updated_by varchar(50)  not null,
+		txn_id bigint PRIMARY KEY not null
 );
 CREATE INDEX ON core.principal_status (id, is_active);

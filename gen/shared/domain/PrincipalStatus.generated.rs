@@ -6,7 +6,7 @@
 
 use common::*;
 
-/// Server Node Status
+/// Principal Status
 #[derive(Debug, Clone, Default)]
 pub struct PrincipalStatus {
     pub base: BaseObject,
@@ -101,7 +101,7 @@ impl DomainObject for PrincipalStatus {
     }
 
     fn class_label() -> &'static str {
-        "Server Node Status"
+        "Principal Status"
     }
 
     fn columns() -> Vec<ColumnInfo> {
@@ -190,7 +190,7 @@ impl DomainObject for PrincipalStatusHistory {
     }
 
     fn class_label() -> &'static str {
-        "Server Node Status"
+        "Principal Status"
     }
 
     fn columns() -> Vec<ColumnInfo> {
@@ -243,7 +243,7 @@ impl DomainObject for PrincipalStatusView {
     }
 
     fn class_label() -> &'static str {
-        "Server Node Status"
+        "Principal Status"
     }
 
     fn columns() -> Vec<ColumnInfo> {

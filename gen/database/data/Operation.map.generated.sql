@@ -8,8 +8,8 @@
 -- =====================================
 
         
--- Map relationship: Operation Role (op_role), via core.op_role_map
-INSERT INTO core.sql (id, txn_id, name, sql_text, description, last_updated, last_updated_by, is_active, data_source_id)
+-- Map relationship: Role (op_role), via core.op_role_map
+INSERT INTO core.sql (id, txn_id, name, sql_text, description, created_by, last_updated, last_updated_by, is_active, data_source_id)
 SELECT n, n,
     'core.operation-map-oprole-op_role',
     'SELECT
@@ -20,7 +20,8 @@ SELECT n, n,
     LEFT JOIN core.op_role_map ON op_role_map.op_role_id = op_role.id AND op_role_map.op_id = ^(id) AND op_role_map.is_active = 1
     WHERE op_role.is_active = 1
     ORDER BY op_role.id;',
-    'Select Operation Role options for Operation, flagged as mapped where a op_role_map row already links them',
+    'Select Role options for Operation, flagged as mapped where a op_role_map row already links them',
+    CURRENT_USER,
     NOW(),
     CURRENT_USER,
     1,

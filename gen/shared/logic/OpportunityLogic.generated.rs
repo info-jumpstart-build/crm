@@ -44,7 +44,7 @@ impl OpportunityLogic {
     pub(crate) fn get(&self, id: i64) -> Result<Option<Opportunity>, LogicError> {
         Logger::debug(format!("Processing OpportunityLogic get ID={}", id));
         let sql = format!(
-            "SELECT * FROM app.opportunity WHERE id = {} AND is_active = 1",
+            "SELECT id, customer_id, name, stage_id, amount, close_date, is_active, created_by, last_updated, last_updated_by, txn_id FROM app.opportunity WHERE id = {} AND is_active = 1",
             id
         );
         Ok(DBPersist::select_into::<Opportunity>(&sql, "default")?
@@ -67,7 +67,7 @@ impl OpportunityLogic {
 
     pub(crate) fn history(&self, id: i64) -> Result<Vec<OpportunityHistory>, LogicError> {
         let sql = format!(
-            "SELECT * FROM app.opportunity WHERE id = {} ORDER BY txn_id DESC",
+            "SELECT id, customer_id, name, stage_id, amount, close_date, is_active, created_by, last_updated, last_updated_by, txn_id FROM app.opportunity WHERE id = {} ORDER BY txn_id DESC",
             id
         );
         Ok(DBPersist::select_into::<OpportunityHistory>(&sql, "default")?)
@@ -94,6 +94,56 @@ impl OpportunityLogic {
             .collect())
     }
 
+    /// Checklist rows for a many-to-many ("map") relationship tab: one row per
+    /// possible "other side" record, flagged with whether it's already mapped
+    /// to this object via the junction table. Mirrors `children` above --
+    /// same generic BaseObject shape (id/label/mapped columns, straight off
+    /// the generated "app.opportunity-map-{suffix}" query, see
+    /// MetaObject.MapRelationships / database/{pgsql,mssql}/data/template.map.generated.sql.cshtml).
+    pub(crate) fn map_list(
+        &self,
+        id: i64,
+        map_suffix: &str,
+    ) -> Result<Vec<BaseObject>, LogicError> {
+        let query_name = format!("app.opportunity-map-{}", map_suffix);
+        let mut filter = BaseObject::new();
+        filter.set("id", Value::from(id));
+        let rows = DBPersist::execute_query_rows_filtered(&query_name, &filter, "default")?;
+        Ok(rows
+            .into_iter()
+            .map(|row| {
+                let mut o = BaseObject::new();
+                for (k, v) in row {
+                    o.set(&k, v);
+                }
+                o
+            })
+            .collect())
+    }
+
+    /// Applies a many-to-many ("map") relationship checklist submitted from
+    /// the Edit page: the full set of "other side" ids that should be mapped
+    /// to this object after the call (see DBPersist::map_sync). The junction
+    /// table/column names are resolved here from generation-time metadata
+    /// (MetaObject.MapRelationships), never trusted from the client --
+    /// map_suffix only selects which relationship to sync.
+    pub(crate) fn map_sync(
+        &self,
+        id: i64,
+        map_suffix: &str,
+        _checked_other_ids: &[i64],
+    ) -> Result<(), LogicError> {
+        Logger::debug(format!(
+            "Processing OpportunityLogic map_sync ID={}, map_suffix={}",
+            id, map_suffix
+        ));
+
+        Err(LogicError::Event(format!(
+            "unknown map relationship suffix '{}' on Opportunity",
+            map_suffix
+        )))
+    }
+
     pub(crate) fn insert(&self, opportunity: &mut Opportunity) -> Result<(), LogicError> {
         Logger::debug("Processing OpportunityLogic insert");
         opportunity.base.set("is_active", Value::from(1));
@@ -104,6 +154,11 @@ impl OpportunityLogic {
     pub(crate) fn update(&self, id: i64, opportunity: &mut Opportunity) -> Result<(), LogicError> {
         Logger::debug(format!("Processing OpportunityLogic update ID={}", id));
         opportunity.base.set("id", Value::from(id));
+        // A normal save always (re)activates the record -- explicit here
+        // (matching insert/put above) now that db_persist_audit::update() no
+        // longer forces is_active=1 itself, since delete() below relies on
+        // that function honoring the is_active it sets.
+        opportunity.base.set("is_active", Value::from(1));
         DBPersist::update(opportunity, "default")?;
         Ok(())
     }
@@ -164,6 +219,16 @@ impl LogicDispatch for OpportunityLogic {
                 let rows = self.children(ctx.id(), &ctx.arg_str("child_suffix"))?;
                 Ok(serde_json::to_value(rows.iter().map(|o| &o.data).collect::<Vec<_>>())
                     .unwrap_or(Value::Null))
+            }
+            "maplist" => {
+                let rows = self.map_list(ctx.id(), &ctx.arg_str("map_suffix"))?;
+                Ok(serde_json::to_value(rows.iter().map(|o| &o.data).collect::<Vec<_>>())
+                    .unwrap_or(Value::Null))
+            }
+            "mapsync" => {
+                let checked_ids = ctx.arg_i64_vec("checked_other_ids");
+                self.map_sync(ctx.id(), &ctx.arg_str("map_suffix"), &checked_ids)?;
+                Ok(Value::Null)
             }
             "insert" => {
                 let mut o = Opportunity::from_base(ctx.transaction.clone());

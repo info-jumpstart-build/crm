@@ -1,15 +1,15 @@
 
 
 CREATE TABLE core.sql (
-		id BIGINT ,
-		name VARCHAR(255) ,
-		data_source_id BIGINT ,
-		sql_text VARCHAR(4096) ,
+		id BIGINT  not null,
+		name VARCHAR(255)  not null,
+		data_source_id BIGINT  not null,
+		sql_text VARCHAR(4096)  not null,
 		description VARCHAR(1000) ,
-		is_active integer ,
-		created_by varchar(50) ,
-		last_updated timestamp ,
-		last_updated_by varchar(50) ,
-		txn_id bigint PRIMARY KEY
+		is_active integer  not null,
+		created_by varchar(50)  not null,
+		last_updated timestamp  not null,
+		last_updated_by varchar(50)  not null,
+		txn_id bigint PRIMARY KEY not null
 );
 CREATE INDEX ON core.sql (id, is_active);

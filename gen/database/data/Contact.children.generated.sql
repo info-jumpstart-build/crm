@@ -9,7 +9,7 @@
 
         
 -- Child relationship: Contact (contact)
-INSERT INTO core.sql (id, txn_id, name, sql_text, description, last_updated, last_updated_by, is_active, data_source_id)
+INSERT INTO core.sql (id, txn_id, name, sql_text, description, created_by, last_updated, last_updated_by, is_active, data_source_id)
 SELECT n, n,
     'app.contact-children-activity-contact',
     'SELECT
@@ -33,6 +33,7 @@ SELECT n, n,
     WHERE app.activity.contact_id = ^(id) AND app.activity.is_active = 1
     ORDER BY app.activity.id;',
     'Select all Contact records for Contact with related Contact, ActivityType information',
+    CURRENT_USER,
     NOW(),
     CURRENT_USER,
     1,

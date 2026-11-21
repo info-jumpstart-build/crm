@@ -11,6 +11,7 @@ generate:
 
 build:
 	@$(MAKE) -C ./gen/server/api
+	@$(MAKE) -C ./gen/server/mcp
 	@$(MAKE) -C ./gen/server/scheduler
 	@$(MAKE) -C ./gen/server/scriptagent
 	@$(MAKE) -C ./gen/web
@@ -30,6 +31,7 @@ database:
 		chmod +x ./usr/database/data/load-usr.sh; \
 		cd ./usr/database/data && ./load-usr.sh; \
 	fi
+	@cd ./bin && ./import-data.sh
 
 # Apply only the hand-written user seed (idempotent) to an existing database.
 seed:

@@ -103,12 +103,6 @@ pub mod org_logic {
 }
 pub use org_logic::*;
     
-pub mod principal_logic {
-    include!("PrincipalLogic.generated.rs");
-    include!("../../../usr/shared/logic/PrincipalLogic.user.rs");
-}
-pub use principal_logic::*;
-    
 pub mod operation_logic {
     include!("OperationLogic.generated.rs");
     include!("../../../usr/shared/logic/OperationLogic.user.rs");
@@ -211,6 +205,12 @@ pub mod workflow_type_logic {
 }
 pub use workflow_type_logic::*;
     
+pub mod principal_status_logic {
+    include!("PrincipalStatusLogic.generated.rs");
+    include!("../../../usr/shared/logic/PrincipalStatusLogic.user.rs");
+}
+pub use principal_status_logic::*;
+    
 pub mod contact_logic {
     include!("ContactLogic.generated.rs");
     include!("../../../usr/shared/logic/ContactLogic.user.rs");
@@ -223,23 +223,11 @@ pub mod opportunity_logic {
 }
 pub use opportunity_logic::*;
     
-pub mod principal_org_logic {
-    include!("PrincipalOrgLogic.generated.rs");
-    include!("../../../usr/shared/logic/PrincipalOrgLogic.user.rs");
-}
-pub use principal_org_logic::*;
-    
 pub mod op_role_map_logic {
     include!("OpRoleMapLogic.generated.rs");
     include!("../../../usr/shared/logic/OpRoleMapLogic.user.rs");
 }
 pub use op_role_map_logic::*;
-    
-pub mod op_role_member_logic {
-    include!("OpRoleMemberLogic.generated.rs");
-    include!("../../../usr/shared/logic/OpRoleMemberLogic.user.rs");
-}
-pub use op_role_member_logic::*;
     
 pub mod schedule_logic {
     include!("ScheduleLogic.generated.rs");
@@ -265,6 +253,12 @@ pub mod server_node_logic {
 }
 pub use server_node_logic::*;
     
+pub mod principal_logic {
+    include!("PrincipalLogic.generated.rs");
+    include!("../../../usr/shared/logic/PrincipalLogic.user.rs");
+}
+pub use principal_logic::*;
+    
 pub mod activity_logic {
     include!("ActivityLogic.generated.rs");
     include!("../../../usr/shared/logic/ActivityLogic.user.rs");
@@ -282,6 +276,18 @@ pub mod process_logic {
     include!("../../../usr/shared/logic/ProcessLogic.user.rs");
 }
 pub use process_logic::*;
+    
+pub mod principal_org_logic {
+    include!("PrincipalOrgLogic.generated.rs");
+    include!("../../../usr/shared/logic/PrincipalOrgLogic.user.rs");
+}
+pub use principal_org_logic::*;
+    
+pub mod op_role_member_logic {
+    include!("OpRoleMemberLogic.generated.rs");
+    include!("../../../usr/shared/logic/OpRoleMemberLogic.user.rs");
+}
+pub use op_role_member_logic::*;
     
 pub mod workflow_logic {
     include!("WorkflowLogic.generated.rs");

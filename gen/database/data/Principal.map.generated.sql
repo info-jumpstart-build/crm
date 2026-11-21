@@ -9,7 +9,7 @@
 
         
 -- Map relationship: Organization (org), via core.principal_org
-INSERT INTO core.sql (id, txn_id, name, sql_text, description, last_updated, last_updated_by, is_active, data_source_id)
+INSERT INTO core.sql (id, txn_id, name, sql_text, description, created_by, last_updated, last_updated_by, is_active, data_source_id)
 SELECT n, n,
     'core.principal-map-org-org',
     'SELECT
@@ -21,6 +21,7 @@ SELECT n, n,
     WHERE org.is_active = 1
     ORDER BY org.id;',
     'Select Organization options for Principal, flagged as mapped where a principal_org row already links them',
+    CURRENT_USER,
     NOW(),
     CURRENT_USER,
     1,
@@ -28,8 +29,8 @@ SELECT n, n,
 FROM (SELECT nextval('core.sql_identity') n) t;
 
             
--- Map relationship: Operation Role (op_role), via core.op_role_member
-INSERT INTO core.sql (id, txn_id, name, sql_text, description, last_updated, last_updated_by, is_active, data_source_id)
+-- Map relationship: Role (op_role), via core.op_role_member
+INSERT INTO core.sql (id, txn_id, name, sql_text, description, created_by, last_updated, last_updated_by, is_active, data_source_id)
 SELECT n, n,
     'core.principal-map-oprole-op_role',
     'SELECT
@@ -40,7 +41,8 @@ SELECT n, n,
     LEFT JOIN core.op_role_member ON op_role_member.op_role_id = op_role.id AND op_role_member.principal_id = ^(id) AND op_role_member.is_active = 1
     WHERE op_role.is_active = 1
     ORDER BY op_role.id;',
-    'Select Operation Role options for Principal, flagged as mapped where a op_role_member row already links them',
+    'Select Role options for Principal, flagged as mapped where a op_role_member row already links them',
+    CURRENT_USER,
     NOW(),
     CURRENT_USER,
     1,

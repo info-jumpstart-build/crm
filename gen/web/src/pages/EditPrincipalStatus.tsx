@@ -214,7 +214,7 @@ export default function EditPrincipalStatus() {
     // window.confirm here (rather than a custom modal) matches the plain
     // browser confirm() the Blazor Edit page uses via JS interop below --
     // keeps both clients' delete confirmation behavior identical.
-    if (!window.confirm(`Delete this Server Node Status? This cannot be undone.`)) return;
+    if (!window.confirm(`Delete this Principal Status? This cannot be undone.`)) return;
     try {
       await api.del(`/api/principalstatus/${id}`);
     } catch (err) {
@@ -346,7 +346,7 @@ export default function EditPrincipalStatus() {
 
   return (
     <>
-      {id == null ? <h3>Create Server Node Status</h3> : <h3>Edit Server Node Status {rwkString}</h3>}
+      {id == null ? <h3>Create Principal Status</h3> : <h3>Edit Principal Status {rwkString}</h3>}
 
       <TabControl id="editTabs" tabs={editTabs} activeTab={activeTab} onTabChanged={setActiveTab} />
     </>
