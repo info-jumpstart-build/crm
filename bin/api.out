@@ -1,7 +1,7 @@
 API Server listening on http://0.0.0.0:5200
-2026-11-21 22:02:47 INFO erickohlenberg api API server listening on http://0.0.0.0:5200
-2026-11-21 22:02:47 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-11-21 22:02:47', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'API server listening on http://0.0.0.0:5200'); on connection 'default'.
-2026-11-21 22:02:47 INFO erickohlenberg api notification: in-process delivery registered for http://MacBookPro:5200
+2026-12-01 02:16:11 INFO erickohlenberg api API server listening on http://0.0.0.0:5200
+2026-12-01 02:16:11 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:11', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'API server listening on http://0.0.0.0:5200'); on connection 'default'.
+2026-12-01 02:16:11 INFO erickohlenberg api notification: in-process delivery registered for http://MacBookPro:5200
 ==============================================
 API Server Registration
 ==============================================
@@ -12,14 +12,654 @@ URL:           http://MacBookPro:5200
 User:          erickohlenberg@MacBookPro
 OS:            macOS 24.6.0 (aarch64)
 ==============================================
-2026-11-21 22:02:47 DEBUG erickohlenberg api Processing ServerNodeLogic put
-2026-11-21 22:02:47 DEBUG erickohlenberg api Executing sql select * from "core"."server_node" where "hostname"='MacBookPro' and "port"=5200 and is_active=1 on connection 'default'.
-2026-11-21 22:02:47 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-11-21 22:02:47', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'notification: in-process delivery registered for http://MacBookPro:5200'); on connection 'default'.
-2026-11-21 22:02:47 DEBUG erickohlenberg api Executing sql update "core"."server_node" set "os_name"='macOS', "port"=5200, "ip_address"='0.0.0.0', "url"='http://MacBookPro:5200', "user_domain"='MacBookPro', "created_by"='erickohlenberg', "last_updated_by"='erickohlenberg', "is_active"=1, "registered_at"='2026-11-21 22:02:47', "last_updated"='2026-11-21T22:02:47.226078', "hostname"='MacBookPro', "username"='erickohlenberg', "id"=1000, "os_version"='24.6.0', "server_node_status_id"=2, "server_node_type_id"=3, "architecture"='aarch64' where "id"=1000; on connection 'default'.
-2026-11-21 22:02:47 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-11-21 22:02:47', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Processing ServerNodeLogic put'); on connection 'default'.
-2026-11-21 22:02:47 INFO erickohlenberg api API server registered as ServerNode id 1000 (http://MacBookPro:5200)
-2026-11-21 22:02:47 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-11-21 22:02:47', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql select * from "core"."server_node" where "hostname"=''MacBookPro'' and "port"=5200 and is_active=1 on connection ''default''.'); on connection 'default'.
-2026-11-21 22:02:47 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-11-21 22:02:47', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql update "core"."server_node" set "os_name"=''macOS'', "port"=5200, "ip_address"=''0.0.0.0'', "url"=''http://MacBookPro:5200'', "user_domain"=''MacBookPro'', "created_by"=''erickohlenberg'', "last_updated_by"=''erickohlenberg'', "is_active"=1, "registered_at"=''2026-11-21 22:02:47'', "last_updated"=''2026-11-21T22:02:47.226078'', "hostname"=''MacBookPro'', "username"=''erickohlenberg'', "id"=1000, "os_version"=''24.6.0'', "server_node_status_id"=2, "server_node_type_id"=3, "architecture"=''aarch64'' where "id"=1000; on connection ''default''.'); on connection 'default'.
-2026-11-21 22:02:47 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-11-21 22:02:47', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'API server registered as ServerNode id 1000 (http://MacBookPro:5200)'); on connection 'default'.
-2026-11-21 22:02:49 DEBUG erickohlenberg api Setting current user to None
-2026-11-21 22:02:49 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-11-21 22:02:49', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to None'); on connection 'default'.
+2026-12-01 02:16:11 DEBUG erickohlenberg api Processing ServerNodeLogic put
+2026-12-01 02:16:11 DEBUG erickohlenberg api Executing sql select * from "core"."server_node" where "hostname"='MacBookPro' and "port"=5200 and is_active=1 on connection 'default'.
+2026-12-01 02:16:11 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:11', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'notification: in-process delivery registered for http://MacBookPro:5200'); on connection 'default'.
+2026-12-01 02:16:11 DEBUG erickohlenberg api Executing sql update "core"."server_node" set "user_domain"='MacBookPro', "os_name"='macOS', "server_node_status_id"=2, "is_active"=1, "username"='erickohlenberg', "created_by"='erickohlenberg', "registered_at"='2026-12-01 02:16:11', "url"='http://MacBookPro:5200', "last_updated"='2026-12-01T02:16:11.456131', "ip_address"='0.0.0.0', "port"=5200, "os_version"='24.6.0', "id"=1000, "hostname"='MacBookPro', "architecture"='aarch64', "last_updated_by"='erickohlenberg', "server_node_type_id"=3 where "id"=1000; on connection 'default'.
+2026-12-01 02:16:11 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:11', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Processing ServerNodeLogic put'); on connection 'default'.
+2026-12-01 02:16:11 INFO erickohlenberg api API server registered as ServerNode id 1000 (http://MacBookPro:5200)
+2026-12-01 02:16:11 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:11', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql select * from "core"."server_node" where "hostname"=''MacBookPro'' and "port"=5200 and is_active=1 on connection ''default''.'); on connection 'default'.
+2026-12-01 02:16:11 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:11', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql update "core"."server_node" set "user_domain"=''MacBookPro'', "os_name"=''macOS'', "server_node_status_id"=2, "is_active"=1, "username"=''erickohlenberg'', "created_by"=''erickohlenberg'', "registered_at"=''2026-12-01 02:16:11'', "url"=''http://MacBookPro:5200'', "last_updated"=''2026-12-01T02:16:11.456131'', "ip_address"=''0.0.0.0'', "port"=5200, "os_version"=''24.6.0'', "id"=1000, "hostname"=''MacBookPro'', "architecture"=''aarch64'', "last_updated_by"=''erickohlenberg'', "server_node_type_id"=3 where "id"=1000; on connection ''default''.'); on connection 'default'.
+2026-12-01 02:16:11 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:11', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'API server registered as ServerNode id 1000 (http://MacBookPro:5200)'); on connection 'default'.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Setting current user to None
+2026-12-01 02:16:31 DEBUG erickohlenberg api Setting current user to None
+2026-12-01 02:16:31 DEBUG erickohlenberg api Setting current user to None
+2026-12-01 02:16:31 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to None'); on connection 'default'.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Processing NavMenuLogic select_by_parent_id parent_id=0, orderby=ordinal
+2026-12-01 02:16:31 INFO erickohlenberg api Invoking ActivityType.select.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Executing sql SELECT * FROM core.nav_menu WHERE parent_id = 0 ORDER BY ordinal on connection 'default'.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Checking erickohlenberg authorization for ActivityType.select.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Checking authorization for erickohlenberg on ActivityType.select
+2026-12-01 02:16:31 DEBUG erickohlenberg api Executing sql select 1 from
+core.operation op
+inner join core.op_role_map orm on
+    orm.op_id=op.id 
+	and orm.is_active=1
+inner join core.op_role r on
+    r.id=orm.op_role_id
+	and r.is_active=1
+inner join core.op_role_member m on
+    m.op_role_id=r.id
+	and m.is_active=1
+inner join core."principal" p on
+    p.id=m.principal_id
+	and p.is_active=1 
+	and p.principal_status_id=(select id from core.principal_status where name='Enabled')
+where op.objectname = 'ActivityType' 
+    and op.methodname = 'select'
+    and (p.email = 'erickohlenberg' OR p.username = 'erickohlenberg') on connection 'default'.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to None'); on connection 'default'.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Setting current user to None
+2026-12-01 02:16:31 DEBUG erickohlenberg api Processing NavMenuLogic select_by_parent_id parent_id=0, orderby=ordinal
+2026-12-01 02:16:31 DEBUG erickohlenberg api Executing sql SELECT * FROM core.nav_menu WHERE parent_id = 0 ORDER BY ordinal on connection 'default'.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Processing ActivityTypeLogic select
+2026-12-01 02:16:31 INFO erickohlenberg api Invoking Contact.select.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Executing sql SELECT s.id, s.name, s.sql_text, s.description, s.created_by, ds.name as data_source_name FROM "core"."sql" s LEFT JOIN "core"."data_source" ds ON s.data_source_id = ds.id WHERE s."name" = 'app.activity_type-select' on connection 'default'.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Checking erickohlenberg authorization for Contact.select.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Checking authorization for erickohlenberg on Contact.select
+2026-12-01 02:16:31 DEBUG erickohlenberg api Executing sql select 1 from
+core.operation op
+inner join core.op_role_map orm on
+    orm.op_id=op.id 
+	and orm.is_active=1
+inner join core.op_role r on
+    r.id=orm.op_role_id
+	and r.is_active=1
+inner join core.op_role_member m on
+    m.op_role_id=r.id
+	and m.is_active=1
+inner join core."principal" p on
+    p.id=m.principal_id
+	and p.is_active=1 
+	and p.principal_status_id=(select id from core.principal_status where name='Enabled')
+where op.objectname = 'Contact' 
+    and op.methodname = 'select'
+    and (p.email = 'erickohlenberg' OR p.username = 'erickohlenberg') on connection 'default'.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to None'); on connection 'default'.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Executing sql SELECT
+        app.activity_type.id,
+            activity_type.name,
+            activity_type.is_active,
+            activity_type.created_by,
+            activity_type.last_updated,
+            activity_type.last_updated_by,
+            activity_type.txn_id
+    FROM app.activity_type
+    WHERE app.activity_type.is_active = 1
+    ORDER BY app.activity_type.id; on connection 'default'.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Processing ContactLogic select
+2026-12-01 02:16:31 DEBUG erickohlenberg api Executing sql SELECT s.id, s.name, s.sql_text, s.description, s.created_by, ds.name as data_source_name FROM "core"."sql" s LEFT JOIN "core"."data_source" ds ON s.data_source_id = ds.id WHERE s."name" = 'app.contact-select' on connection 'default'.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Processing NavMenuLogic select_by_parent_id parent_id=0, orderby=ordinal'); on connection 'default'.
+2026-12-01 02:16:31 INFO erickohlenberg api After invoking select.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Setting current user to None
+2026-12-01 02:16:31 INFO erickohlenberg api Invoking ActivityType.select.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Checking erickohlenberg authorization for ActivityType.select.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Checking authorization for erickohlenberg on ActivityType.select
+2026-12-01 02:16:31 DEBUG erickohlenberg api Processing ActivityTypeLogic select
+2026-12-01 02:16:31 DEBUG erickohlenberg api Executing sql SELECT
+        app.activity_type.id,
+            activity_type.name,
+            activity_type.is_active,
+            activity_type.created_by,
+            activity_type.last_updated,
+            activity_type.last_updated_by,
+            activity_type.txn_id
+    FROM app.activity_type
+    WHERE app.activity_type.is_active = 1
+    ORDER BY app.activity_type.id; on connection 'default'.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Executing sql SELECT
+        app.contact.id,
+            contact.customer_id,
+            contact.first_name,
+            contact.last_name,
+            contact.email,
+            contact.phone,
+            contact.title,
+            contact.is_active,
+            contact.created_by,
+            contact.last_updated,
+            contact.last_updated_by,
+            contact.txn_id,
+            customer.name AS customer_name
+    FROM app.contact
+        LEFT JOIN app.customer customer ON contact.customer_id = customer.id AND customer.is_active = 1
+    WHERE app.contact.is_active = 1
+    ORDER BY app.contact.id; on connection 'default'.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'Invoking ActivityType.select.'); on connection 'default'.
+2026-12-01 02:16:31 INFO erickohlenberg api After invoking select.
+2026-12-01 02:16:31 INFO erickohlenberg api After invoking select.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Setting current user to None
+2026-12-01 02:16:31 INFO erickohlenberg api Invoking Contact.select.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Checking erickohlenberg authorization for Contact.select.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Checking authorization for erickohlenberg on Contact.select
+2026-12-01 02:16:31 DEBUG erickohlenberg api Processing ContactLogic select
+2026-12-01 02:16:31 DEBUG erickohlenberg api Executing sql SELECT
+        app.contact.id,
+            contact.customer_id,
+            contact.first_name,
+            contact.last_name,
+            contact.email,
+            contact.phone,
+            contact.title,
+            contact.is_active,
+            contact.created_by,
+            contact.last_updated,
+            contact.last_updated_by,
+            contact.txn_id,
+            customer.name AS customer_name
+    FROM app.contact
+        LEFT JOIN app.customer customer ON contact.customer_id = customer.id AND customer.is_active = 1
+    WHERE app.contact.is_active = 1
+    ORDER BY app.contact.id; on connection 'default'.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql SELECT * FROM core.nav_menu WHERE parent_id = 0 ORDER BY ordinal on connection ''default''.'); on connection 'default'.
+2026-12-01 02:16:31 INFO erickohlenberg api After invoking select.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Checking erickohlenberg authorization for ActivityType.select.'); on connection 'default'.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Checking authorization for erickohlenberg on ActivityType.select'); on connection 'default'.
+2026-12-01 02:16:31 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql select 1 from
+core.operation op
+inner join core.op_role_map orm on
+    orm.op_id=op.id 
+	and orm.is_active=1
+inner join core.op_role r on
+    r.id=orm.op_role_id
+	and r.is_active=1
+inner join core.op_role_member m on
+    m.op_role_id=r.id
+	and m.is_active=1
+inner join core."principal" p on
+    p.id=m.principal_id
+	and p.is_active=1 
+	and p.principal_status_id=(select id from core.principal_status where name=''Enabled'')
+where op.objectname = ''ActivityType'' 
+    and op.methodname = ''select''
+    and (p.email = ''erickohlenberg'' OR p.username = ''erickohlenberg'') on connection ''default''.'); on connection 'default'.
+2026-12-01 02:16:32 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to None'); on connection 'default'.
+2026-12-01 02:16:32 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Processing NavMenuLogic select_by_parent_id parent_id=0, orderby=ordinal'); on connection 'default'.
+2026-12-01 02:16:32 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql SELECT * FROM core.nav_menu WHERE parent_id = 0 ORDER BY ordinal on connection ''default''.'); on connection 'default'.
+2026-12-01 02:16:32 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Processing ActivityTypeLogic select'); on connection 'default'.
+2026-12-01 02:16:32 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'Invoking Contact.select.'); on connection 'default'.
+2026-12-01 02:16:32 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql SELECT s.id, s.name, s.sql_text, s.description, s.created_by, ds.name as data_source_name FROM "core"."sql" s LEFT JOIN "core"."data_source" ds ON s.data_source_id = ds.id WHERE s."name" = ''app.activity_type-select'' on connection ''default''.'); on connection 'default'.
+2026-12-01 02:16:32 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Checking erickohlenberg authorization for Contact.select.'); on connection 'default'.
+2026-12-01 02:16:32 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Checking authorization for erickohlenberg on Contact.select'); on connection 'default'.
+2026-12-01 02:16:32 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql select 1 from
+core.operation op
+inner join core.op_role_map orm on
+    orm.op_id=op.id 
+	and orm.is_active=1
+inner join core.op_role r on
+    r.id=orm.op_role_id
+	and r.is_active=1
+inner join core.op_role_member m on
+    m.op_role_id=r.id
+	and m.is_active=1
+inner join core."principal" p on
+    p.id=m.principal_id
+	and p.is_active=1 
+	and p.principal_status_id=(select id from core.principal_status where name=''Enabled'')
+where op.objectname = ''Contact'' 
+    and op.methodname = ''select''
+    and (p.email = ''erickohlenberg'' OR p.username = ''erickohlenberg'') on connection ''default''.'); on connection 'default'.
+2026-12-01 02:16:32 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql SELECT
+        app.activity_type.id,
+            activity_type.name,
+            activity_type.is_active,
+            activity_type.created_by,
+            activity_type.last_updated,
+            activity_type.last_updated_by,
+            activity_type.txn_id
+    FROM app.activity_type
+    WHERE app.activity_type.is_active = 1
+    ORDER BY app.activity_type.id; on connection ''default''.'); on connection 'default'.
+2026-12-01 02:16:32 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Processing ContactLogic select'); on connection 'default'.
+2026-12-01 02:16:32 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql SELECT s.id, s.name, s.sql_text, s.description, s.created_by, ds.name as data_source_name FROM "core"."sql" s LEFT JOIN "core"."data_source" ds ON s.data_source_id = ds.id WHERE s."name" = ''app.contact-select'' on connection ''default''.'); on connection 'default'.
+2026-12-01 02:16:32 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'After invoking select.'); on connection 'default'.
+2026-12-01 02:16:32 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to None'); on connection 'default'.
+2026-12-01 02:16:32 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'Invoking ActivityType.select.'); on connection 'default'.
+2026-12-01 02:16:32 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Checking erickohlenberg authorization for ActivityType.select.'); on connection 'default'.
+2026-12-01 02:16:32 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Checking authorization for erickohlenberg on ActivityType.select'); on connection 'default'.
+2026-12-01 02:16:32 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Processing ActivityTypeLogic select'); on connection 'default'.
+2026-12-01 02:16:32 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql SELECT
+        app.activity_type.id,
+            activity_type.name,
+            activity_type.is_active,
+            activity_type.created_by,
+            activity_type.last_updated,
+            activity_type.last_updated_by,
+            activity_type.txn_id
+    FROM app.activity_type
+    WHERE app.activity_type.is_active = 1
+    ORDER BY app.activity_type.id; on connection ''default''.'); on connection 'default'.
+2026-12-01 02:16:32 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql SELECT
+        app.contact.id,
+            contact.customer_id,
+            contact.first_name,
+            contact.last_name,
+            contact.email,
+            contact.phone,
+            contact.title,
+            contact.is_active,
+            contact.created_by,
+            contact.last_updated,
+            contact.last_updated_by,
+            contact.txn_id,
+            customer.name AS customer_name
+    FROM app.contact
+        LEFT JOIN app.customer customer ON contact.customer_id = customer.id AND customer.is_active = 1
+    WHERE app.contact.is_active = 1
+    ORDER BY app.contact.id; on connection ''default''.'); on connection 'default'.
+2026-12-01 02:16:32 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'After invoking select.'); on connection 'default'.
+2026-12-01 02:16:32 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'After invoking select.'); on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to None'); on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'Invoking Contact.select.'); on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Checking erickohlenberg authorization for Contact.select.'); on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Checking authorization for erickohlenberg on Contact.select'); on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Processing ContactLogic select'); on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql SELECT
+        app.contact.id,
+            contact.customer_id,
+            contact.first_name,
+            contact.last_name,
+            contact.email,
+            contact.phone,
+            contact.title,
+            contact.is_active,
+            contact.created_by,
+            contact.last_updated,
+            contact.last_updated_by,
+            contact.txn_id,
+            customer.name AS customer_name
+    FROM app.contact
+        LEFT JOIN app.customer customer ON contact.customer_id = customer.id AND customer.is_active = 1
+    WHERE app.contact.is_active = 1
+    ORDER BY app.contact.id; on connection ''default''.'); on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:31', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'After invoking select.'); on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Setting current user to None
+2026-12-01 02:16:33 DEBUG erickohlenberg api Processing NavMenuLogic select_by_parent_id parent_id=1000, orderby=ordinal
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql SELECT * FROM core.nav_menu WHERE parent_id = 1000 ORDER BY ordinal on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Setting current user to None
+2026-12-01 02:16:33 INFO erickohlenberg api Invoking NavMenu.get.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Checking erickohlenberg authorization for NavMenu.get.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Checking authorization for erickohlenberg on NavMenu.get
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql select 1 from
+core.operation op
+inner join core.op_role_map orm on
+    orm.op_id=op.id 
+	and orm.is_active=1
+inner join core.op_role r on
+    r.id=orm.op_role_id
+	and r.is_active=1
+inner join core.op_role_member m on
+    m.op_role_id=r.id
+	and m.is_active=1
+inner join core."principal" p on
+    p.id=m.principal_id
+	and p.is_active=1 
+	and p.principal_status_id=(select id from core.principal_status where name='Enabled')
+where op.objectname = 'NavMenu' 
+    and op.methodname = 'get'
+    and (p.email = 'erickohlenberg' OR p.username = 'erickohlenberg') on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to None'); on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Processing NavMenuLogic get ID=1000
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql SELECT id, parent_id, ordinal, name, link, is_active, created_by, last_updated, last_updated_by, txn_id FROM core.nav_menu WHERE id = 1000 AND is_active = 1 on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Processing NavMenuLogic select_by_parent_id parent_id=1000, orderby=ordinal'); on connection 'default'.
+2026-12-01 02:16:33 INFO erickohlenberg api After invoking get.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Setting current user to None
+2026-12-01 02:16:33 DEBUG erickohlenberg api Processing NavMenuLogic select_by_parent_id parent_id=1000, orderby=ordinal
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql SELECT * FROM core.nav_menu WHERE parent_id = 1000 ORDER BY ordinal on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Setting current user to None
+2026-12-01 02:16:33 DEBUG erickohlenberg api Setting current user to None
+2026-12-01 02:16:33 INFO erickohlenberg api Invoking Customer.select.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Checking erickohlenberg authorization for Customer.select.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Checking authorization for erickohlenberg on Customer.select
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql select 1 from
+core.operation op
+inner join core.op_role_map orm on
+    orm.op_id=op.id 
+	and orm.is_active=1
+inner join core.op_role r on
+    r.id=orm.op_role_id
+	and r.is_active=1
+inner join core.op_role_member m on
+    m.op_role_id=r.id
+	and m.is_active=1
+inner join core."principal" p on
+    p.id=m.principal_id
+	and p.is_active=1 
+	and p.principal_status_id=(select id from core.principal_status where name='Enabled')
+where op.objectname = 'Customer' 
+    and op.methodname = 'select'
+    and (p.email = 'erickohlenberg' OR p.username = 'erickohlenberg') on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Setting current user to None
+2026-12-01 02:16:33 DEBUG erickohlenberg api Setting current user to None
+2026-12-01 02:16:33 DEBUG erickohlenberg api Setting current user to Some("erickohlenberg")
+2026-12-01 02:16:33 INFO erickohlenberg api SSE client connected (total 1)
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql SELECT * FROM core.nav_menu WHERE parent_id = 1000 ORDER BY ordinal on connection ''default''.'); on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Processing CustomerLogic select
+2026-12-01 02:16:33 INFO erickohlenberg api Invoking NavMenu.get.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Checking erickohlenberg authorization for NavMenu.get.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql SELECT s.id, s.name, s.sql_text, s.description, s.created_by, ds.name as data_source_name FROM "core"."sql" s LEFT JOIN "core"."data_source" ds ON s.data_source_id = ds.id WHERE s."name" = 'app.customer-select' on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Checking authorization for erickohlenberg on NavMenu.get
+2026-12-01 02:16:33 DEBUG erickohlenberg api Processing NavMenuLogic get ID=1000
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql SELECT id, parent_id, ordinal, name, link, is_active, created_by, last_updated, last_updated_by, txn_id FROM core.nav_menu WHERE id = 1000 AND is_active = 1 on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to None'); on connection 'default'.
+2026-12-01 02:16:33 INFO erickohlenberg api After invoking get.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql SELECT
+        app.customer.id,
+            customer.name,
+            customer.industry,
+            customer.annual_revenue,
+            customer.created_date,
+            customer.is_active,
+            customer.created_by,
+            customer.last_updated,
+            customer.last_updated_by,
+            customer.txn_id
+    FROM app.customer
+    WHERE app.customer.is_active = 1
+    ORDER BY app.customer.id; on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'Invoking NavMenu.get.'); on connection 'default'.
+2026-12-01 02:16:33 INFO erickohlenberg api After invoking select.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Checking erickohlenberg authorization for NavMenu.get.'); on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Setting current user to None
+2026-12-01 02:16:33 INFO erickohlenberg api Invoking Customer.select.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Checking erickohlenberg authorization for Customer.select.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Checking authorization for erickohlenberg on Customer.select
+2026-12-01 02:16:33 DEBUG erickohlenberg api Processing CustomerLogic select
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql SELECT
+        app.customer.id,
+            customer.name,
+            customer.industry,
+            customer.annual_revenue,
+            customer.created_date,
+            customer.is_active,
+            customer.created_by,
+            customer.last_updated,
+            customer.last_updated_by,
+            customer.txn_id
+    FROM app.customer
+    WHERE app.customer.is_active = 1
+    ORDER BY app.customer.id; on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Checking authorization for erickohlenberg on NavMenu.get'); on connection 'default'.
+2026-12-01 02:16:33 INFO erickohlenberg api After invoking select.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql select 1 from
+core.operation op
+inner join core.op_role_map orm on
+    orm.op_id=op.id 
+	and orm.is_active=1
+inner join core.op_role r on
+    r.id=orm.op_role_id
+	and r.is_active=1
+inner join core.op_role_member m on
+    m.op_role_id=r.id
+	and m.is_active=1
+inner join core."principal" p on
+    p.id=m.principal_id
+	and p.is_active=1 
+	and p.principal_status_id=(select id from core.principal_status where name=''Enabled'')
+where op.objectname = ''NavMenu'' 
+    and op.methodname = ''get''
+    and (p.email = ''erickohlenberg'' OR p.username = ''erickohlenberg'') on connection ''default''.'); on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Processing NavMenuLogic get ID=1000'); on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql SELECT id, parent_id, ordinal, name, link, is_active, created_by, last_updated, last_updated_by, txn_id FROM core.nav_menu WHERE id = 1000 AND is_active = 1 on connection ''default''.'); on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'After invoking get.'); on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to None'); on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Processing NavMenuLogic select_by_parent_id parent_id=1000, orderby=ordinal'); on connection 'default'.
+2026-12-01 02:16:33 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql SELECT * FROM core.nav_menu WHERE parent_id = 1000 ORDER BY ordinal on connection ''default''.'); on connection 'default'.
+2026-12-01 02:16:34 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to None'); on connection 'default'.
+2026-12-01 02:16:34 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to None'); on connection 'default'.
+2026-12-01 02:16:34 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'Invoking Customer.select.'); on connection 'default'.
+2026-12-01 02:16:34 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Checking erickohlenberg authorization for Customer.select.'); on connection 'default'.
+2026-12-01 02:16:34 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Checking authorization for erickohlenberg on Customer.select'); on connection 'default'.
+2026-12-01 02:16:34 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql select 1 from
+core.operation op
+inner join core.op_role_map orm on
+    orm.op_id=op.id 
+	and orm.is_active=1
+inner join core.op_role r on
+    r.id=orm.op_role_id
+	and r.is_active=1
+inner join core.op_role_member m on
+    m.op_role_id=r.id
+	and m.is_active=1
+inner join core."principal" p on
+    p.id=m.principal_id
+	and p.is_active=1 
+	and p.principal_status_id=(select id from core.principal_status where name=''Enabled'')
+where op.objectname = ''Customer'' 
+    and op.methodname = ''select''
+    and (p.email = ''erickohlenberg'' OR p.username = ''erickohlenberg'') on connection ''default''.'); on connection 'default'.
+2026-12-01 02:16:34 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to None'); on connection 'default'.
+2026-12-01 02:16:34 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to None'); on connection 'default'.
+2026-12-01 02:16:34 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to Some("erickohlenberg")'); on connection 'default'.
+2026-12-01 02:16:34 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'SSE client connected (total 1)'); on connection 'default'.
+2026-12-01 02:16:34 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'Invoking NavMenu.get.'); on connection 'default'.
+2026-12-01 02:16:34 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Processing CustomerLogic select'); on connection 'default'.
+2026-12-01 02:16:34 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Checking erickohlenberg authorization for NavMenu.get.'); on connection 'default'.
+2026-12-01 02:16:34 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql SELECT s.id, s.name, s.sql_text, s.description, s.created_by, ds.name as data_source_name FROM "core"."sql" s LEFT JOIN "core"."data_source" ds ON s.data_source_id = ds.id WHERE s."name" = ''app.customer-select'' on connection ''default''.'); on connection 'default'.
+2026-12-01 02:16:34 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Checking authorization for erickohlenberg on NavMenu.get'); on connection 'default'.
+2026-12-01 02:16:34 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Processing NavMenuLogic get ID=1000'); on connection 'default'.
+2026-12-01 02:16:34 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql SELECT id, parent_id, ordinal, name, link, is_active, created_by, last_updated, last_updated_by, txn_id FROM core.nav_menu WHERE id = 1000 AND is_active = 1 on connection ''default''.'); on connection 'default'.
+2026-12-01 02:16:34 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'After invoking get.'); on connection 'default'.
+2026-12-01 02:16:34 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql SELECT
+        app.customer.id,
+            customer.name,
+            customer.industry,
+            customer.annual_revenue,
+            customer.created_date,
+            customer.is_active,
+            customer.created_by,
+            customer.last_updated,
+            customer.last_updated_by,
+            customer.txn_id
+    FROM app.customer
+    WHERE app.customer.is_active = 1
+    ORDER BY app.customer.id; on connection ''default''.'); on connection 'default'.
+2026-12-01 02:16:34 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'After invoking select.'); on connection 'default'.
+2026-12-01 02:16:34 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to None'); on connection 'default'.
+2026-12-01 02:16:34 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'Invoking Customer.select.'); on connection 'default'.
+2026-12-01 02:16:35 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Checking erickohlenberg authorization for Customer.select.'); on connection 'default'.
+2026-12-01 02:16:35 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Checking authorization for erickohlenberg on Customer.select'); on connection 'default'.
+2026-12-01 02:16:35 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Processing CustomerLogic select'); on connection 'default'.
+2026-12-01 02:16:35 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql SELECT
+        app.customer.id,
+            customer.name,
+            customer.industry,
+            customer.annual_revenue,
+            customer.created_date,
+            customer.is_active,
+            customer.created_by,
+            customer.last_updated,
+            customer.last_updated_by,
+            customer.txn_id
+    FROM app.customer
+    WHERE app.customer.is_active = 1
+    ORDER BY app.customer.id; on connection ''default''.'); on connection 'default'.
+2026-12-01 02:16:35 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:16:33', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'After invoking select.'); on connection 'default'.
+2026-12-01 02:17:22 DEBUG erickohlenberg api Setting current user to None
+2026-12-01 02:17:22 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:17:22', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to None'); on connection 'default'.
+2026-12-01 02:17:22 DEBUG erickohlenberg api Executing sql SELECT * FROM core.server_node WHERE server_node_type_id = 4 AND server_node_status_id = 2 AND is_active = 1 ORDER BY registered_at DESC LIMIT 1 on connection 'default'.
+2026-12-01 02:17:23 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:17:22', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql SELECT * FROM core.server_node WHERE server_node_type_id = 4 AND server_node_status_id = 2 AND is_active = 1 ORDER BY registered_at DESC LIMIT 1 on connection ''default''.'); on connection 'default'.
+2026-12-01 02:17:24 DEBUG erickohlenberg api Executing sql SELECT * FROM core.server_node WHERE server_node_type_id = 4 AND server_node_status_id = 2 AND is_active = 1 ORDER BY registered_at DESC LIMIT 1 on connection 'default'.
+2026-12-01 02:17:24 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:17:24', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql SELECT * FROM core.server_node WHERE server_node_type_id = 4 AND server_node_status_id = 2 AND is_active = 1 ORDER BY registered_at DESC LIMIT 1 on connection ''default''.'); on connection 'default'.
+2026-12-01 02:17:25 DEBUG erickohlenberg api Executing sql SELECT * FROM core.server_node WHERE server_node_type_id = 4 AND server_node_status_id = 2 AND is_active = 1 ORDER BY registered_at DESC LIMIT 1 on connection 'default'.
+2026-12-01 02:17:25 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:17:25', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql SELECT * FROM core.server_node WHERE server_node_type_id = 4 AND server_node_status_id = 2 AND is_active = 1 ORDER BY registered_at DESC LIMIT 1 on connection ''default''.'); on connection 'default'.
+2026-12-01 02:17:25 DEBUG erickohlenberg api Setting current user to None
+2026-12-01 02:17:25 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:17:25', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to None'); on connection 'default'.
+2026-12-01 02:17:25 INFO erickohlenberg api SSE broadcast 'PropertyUpdated' to 1 client(s)
+2026-12-01 02:17:25 DEBUG erickohlenberg api Setting current user to None
+2026-12-01 02:17:25 INFO erickohlenberg api Invoking Customer.view.
+2026-12-01 02:17:25 DEBUG erickohlenberg api Checking erickohlenberg authorization for Customer.view.
+2026-12-01 02:17:25 DEBUG erickohlenberg api Checking authorization for erickohlenberg on Customer.view
+2026-12-01 02:17:25 DEBUG erickohlenberg api Executing sql select 1 from
+core.operation op
+inner join core.op_role_map orm on
+    orm.op_id=op.id 
+	and orm.is_active=1
+inner join core.op_role r on
+    r.id=orm.op_role_id
+	and r.is_active=1
+inner join core.op_role_member m on
+    m.op_role_id=r.id
+	and m.is_active=1
+inner join core."principal" p on
+    p.id=m.principal_id
+	and p.is_active=1 
+	and p.principal_status_id=(select id from core.principal_status where name='Enabled')
+where op.objectname = 'Customer' 
+    and op.methodname = 'view'
+    and (p.email = 'erickohlenberg' OR p.username = 'erickohlenberg') on connection 'default'.
+2026-12-01 02:17:25 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:17:25', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'SSE broadcast ''PropertyUpdated'' to 1 client(s)'); on connection 'default'.
+2026-12-01 02:17:25 DEBUG erickohlenberg api Processing CustomerLogic view ID=101
+2026-12-01 02:17:25 DEBUG erickohlenberg api Executing sql SELECT s.id, s.name, s.sql_text, s.description, s.created_by, ds.name as data_source_name FROM "core"."sql" s LEFT JOIN "core"."data_source" ds ON s.data_source_id = ds.id WHERE s."name" = 'app.customer-get' on connection 'default'.
+2026-12-01 02:17:25 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:17:25', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to None'); on connection 'default'.
+2026-12-01 02:17:25 DEBUG erickohlenberg api Executing sql SELECT
+        app.customer.id,
+            customer.name,
+            customer.industry,
+            customer.annual_revenue,
+            customer.created_date,
+            customer.is_active,
+            customer.created_by,
+            customer.last_updated,
+            customer.last_updated_by,
+            customer.txn_id
+    FROM app.customer
+    WHERE app.customer.id = 101 AND app.customer.is_active = 1; on connection 'default'.
+2026-12-01 02:17:25 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:17:25', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'Invoking Customer.view.'); on connection 'default'.
+2026-12-01 02:17:25 INFO erickohlenberg api After invoking view.
+2026-12-01 02:17:25 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:17:25', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Checking erickohlenberg authorization for Customer.view.'); on connection 'default'.
+2026-12-01 02:17:25 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:17:25', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Checking authorization for erickohlenberg on Customer.view'); on connection 'default'.
+2026-12-01 02:17:25 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:17:25', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql select 1 from
+core.operation op
+inner join core.op_role_map orm on
+    orm.op_id=op.id 
+	and orm.is_active=1
+inner join core.op_role r on
+    r.id=orm.op_role_id
+	and r.is_active=1
+inner join core.op_role_member m on
+    m.op_role_id=r.id
+	and m.is_active=1
+inner join core."principal" p on
+    p.id=m.principal_id
+	and p.is_active=1 
+	and p.principal_status_id=(select id from core.principal_status where name=''Enabled'')
+where op.objectname = ''Customer'' 
+    and op.methodname = ''view''
+    and (p.email = ''erickohlenberg'' OR p.username = ''erickohlenberg'') on connection ''default''.'); on connection 'default'.
+2026-12-01 02:17:26 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:17:25', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Processing CustomerLogic view ID=101'); on connection 'default'.
+2026-12-01 02:17:26 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:17:25', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql SELECT s.id, s.name, s.sql_text, s.description, s.created_by, ds.name as data_source_name FROM "core"."sql" s LEFT JOIN "core"."data_source" ds ON s.data_source_id = ds.id WHERE s."name" = ''app.customer-get'' on connection ''default''.'); on connection 'default'.
+2026-12-01 02:17:26 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:17:25', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql SELECT
+        app.customer.id,
+            customer.name,
+            customer.industry,
+            customer.annual_revenue,
+            customer.created_date,
+            customer.is_active,
+            customer.created_by,
+            customer.last_updated,
+            customer.last_updated_by,
+            customer.txn_id
+    FROM app.customer
+    WHERE app.customer.id = 101 AND app.customer.is_active = 1; on connection ''default''.'); on connection 'default'.
+2026-12-01 02:17:26 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:17:25', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'After invoking view.'); on connection 'default'.
+2026-12-01 02:20:55 DEBUG erickohlenberg api Setting current user to None
+2026-12-01 02:20:55 DEBUG erickohlenberg api Setting current user to None
+2026-12-01 02:20:55 DEBUG erickohlenberg api Processing NavMenuLogic select_by_parent_id parent_id=0, orderby=ordinal
+2026-12-01 02:20:55 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:20:55', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to None'); on connection 'default'.
+2026-12-01 02:20:55 INFO erickohlenberg api Invoking Customer.select.
+2026-12-01 02:20:55 DEBUG erickohlenberg api Executing sql SELECT * FROM core.nav_menu WHERE parent_id = 0 ORDER BY ordinal on connection 'default'.
+2026-12-01 02:20:55 DEBUG erickohlenberg api Checking erickohlenberg authorization for Customer.select.
+2026-12-01 02:20:55 DEBUG erickohlenberg api Checking authorization for erickohlenberg on Customer.select
+2026-12-01 02:20:55 DEBUG erickohlenberg api Processing CustomerLogic select
+2026-12-01 02:20:55 DEBUG erickohlenberg api Executing sql SELECT
+        app.customer.id,
+            customer.name,
+            customer.industry,
+            customer.annual_revenue,
+            customer.created_date,
+            customer.is_active,
+            customer.created_by,
+            customer.last_updated,
+            customer.last_updated_by,
+            customer.txn_id
+    FROM app.customer
+    WHERE app.customer.is_active = 1
+    ORDER BY app.customer.id; on connection 'default'.
+2026-12-01 02:20:55 DEBUG erickohlenberg api Setting current user to None
+2026-12-01 02:20:55 DEBUG erickohlenberg api Setting current user to None
+2026-12-01 02:20:55 DEBUG erickohlenberg api Setting current user to Some("erickohlenberg")
+2026-12-01 02:20:55 INFO erickohlenberg api SSE client connected (total 2)
+2026-12-01 02:20:55 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:20:55', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to None'); on connection 'default'.
+2026-12-01 02:20:55 INFO erickohlenberg api After invoking select.
+2026-12-01 02:20:55 DEBUG erickohlenberg api Setting current user to None
+2026-12-01 02:20:55 DEBUG erickohlenberg api Processing NavMenuLogic select_by_parent_id parent_id=0, orderby=ordinal
+2026-12-01 02:20:55 DEBUG erickohlenberg api Executing sql SELECT * FROM core.nav_menu WHERE parent_id = 0 ORDER BY ordinal on connection 'default'.
+2026-12-01 02:20:55 DEBUG erickohlenberg api Setting current user to None
+2026-12-01 02:20:55 INFO erickohlenberg api Invoking Customer.select.
+2026-12-01 02:20:55 DEBUG erickohlenberg api Checking erickohlenberg authorization for Customer.select.
+2026-12-01 02:20:55 DEBUG erickohlenberg api Checking authorization for erickohlenberg on Customer.select
+2026-12-01 02:20:55 DEBUG erickohlenberg api Processing CustomerLogic select
+2026-12-01 02:20:55 DEBUG erickohlenberg api Executing sql SELECT
+        app.customer.id,
+            customer.name,
+            customer.industry,
+            customer.annual_revenue,
+            customer.created_date,
+            customer.is_active,
+            customer.created_by,
+            customer.last_updated,
+            customer.last_updated_by,
+            customer.txn_id
+    FROM app.customer
+    WHERE app.customer.is_active = 1
+    ORDER BY app.customer.id; on connection 'default'.
+2026-12-01 02:20:55 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:20:55', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Processing NavMenuLogic select_by_parent_id parent_id=0, orderby=ordinal'); on connection 'default'.
+2026-12-01 02:20:55 INFO erickohlenberg api After invoking select.
+2026-12-01 02:20:55 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:20:55', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'Invoking Customer.select.'); on connection 'default'.
+2026-12-01 02:20:55 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:20:55', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql SELECT * FROM core.nav_menu WHERE parent_id = 0 ORDER BY ordinal on connection ''default''.'); on connection 'default'.
+2026-12-01 02:20:55 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:20:55', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Checking erickohlenberg authorization for Customer.select.'); on connection 'default'.
+2026-12-01 02:20:55 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:20:55', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Checking authorization for erickohlenberg on Customer.select'); on connection 'default'.
+2026-12-01 02:20:55 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:20:55', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Processing CustomerLogic select'); on connection 'default'.
+2026-12-01 02:20:55 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:20:55', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql SELECT
+        app.customer.id,
+            customer.name,
+            customer.industry,
+            customer.annual_revenue,
+            customer.created_date,
+            customer.is_active,
+            customer.created_by,
+            customer.last_updated,
+            customer.last_updated_by,
+            customer.txn_id
+    FROM app.customer
+    WHERE app.customer.is_active = 1
+    ORDER BY app.customer.id; on connection ''default''.'); on connection 'default'.
+2026-12-01 02:20:55 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:20:55', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to None'); on connection 'default'.
+2026-12-01 02:20:55 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:20:55', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to None'); on connection 'default'.
+2026-12-01 02:20:55 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:20:55', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to Some("erickohlenberg")'); on connection 'default'.
+2026-12-01 02:20:55 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:20:55', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'SSE client connected (total 2)'); on connection 'default'.
+2026-12-01 02:20:56 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:20:55', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'After invoking select.'); on connection 'default'.
+2026-12-01 02:20:56 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:20:55', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to None'); on connection 'default'.
+2026-12-01 02:20:56 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:20:55', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Processing NavMenuLogic select_by_parent_id parent_id=0, orderby=ordinal'); on connection 'default'.
+2026-12-01 02:20:56 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:20:55', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql SELECT * FROM core.nav_menu WHERE parent_id = 0 ORDER BY ordinal on connection ''default''.'); on connection 'default'.
+2026-12-01 02:20:56 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:20:55', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Setting current user to None'); on connection 'default'.
+2026-12-01 02:20:56 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:20:55', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'Invoking Customer.select.'); on connection 'default'.
+2026-12-01 02:20:56 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:20:55', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Checking erickohlenberg authorization for Customer.select.'); on connection 'default'.
+2026-12-01 02:20:56 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:20:55', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Checking authorization for erickohlenberg on Customer.select'); on connection 'default'.
+2026-12-01 02:20:56 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:20:55', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Processing CustomerLogic select'); on connection 'default'.
+2026-12-01 02:20:56 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:20:55', 'DEBUG', 'erickohlenberg', 'api', '', 0, '', 'Executing sql SELECT
+        app.customer.id,
+            customer.name,
+            customer.industry,
+            customer.annual_revenue,
+            customer.created_date,
+            customer.is_active,
+            customer.created_by,
+            customer.last_updated,
+            customer.last_updated_by,
+            customer.txn_id
+    FROM app.customer
+    WHERE app.customer.is_active = 1
+    ORDER BY app.customer.id; on connection ''default''.'); on connection 'default'.
+2026-12-01 02:20:56 DEBUG erickohlenberg api Executing sql insert into "core"."log" (timestamp, level, principalname, program, filepath, linenumber, membername, message) values ('2026-12-01 02:20:55', 'INFO', 'erickohlenberg', 'api', '', 0, '', 'After invoking select.'); on connection 'default'.

@@ -9,7 +9,7 @@
 //   list_<obj>   -- object_exec(obj, "select", ..)       { limit?, offset? }
 //   get_<obj>    -- object_exec(obj, "get", ..)          { id }
 //   create_<obj> -- object_exec(obj, "put", ..)          { <user columns, minus id> }
-//   update_<obj> -- object_exec(obj, "update", ..)       { id, <user columns, minus id> }
+//   update_<obj> -- get, merge, object_exec(obj, "update", ..) { id, <user columns, minus id, all optional> }
 //   delete_<obj> -- object_exec(obj, "delete", ..)       { id }
 //
 // Every tool call runs through the same authorized entry point the REST API
@@ -204,24 +204,31 @@ pub struct CustomerCreateArgs {
 
 }
 
-/// Arguments for update_customer: the row id plus every user column
-/// (a full replace, mirroring the REST API's PUT /api/customer/{id}).
+/// Arguments for update_customer: the row id plus any user columns to
+/// change. A field left out (not just set to an empty value -- genuinely
+/// absent from the call) keeps its current value; the tool fetches the
+/// current row and merges your fields onto it server-side, so you never need
+/// to know or resend a value you're not changing.
 #[derive(Debug, Serialize, Deserialize, JsonSchema)]
 pub struct CustomerUpdateArgs {
     /// Primary key of the Customer row to update.
     pub id: i64,
 
-    /// Name
-    pub name: String,
+    /// Name (omit to leave unchanged)
+    #[serde(default)]
+    pub name: Option<String>,
 
-    /// Industry
-    pub industry: String,
+    /// Industry (omit to leave unchanged)
+    #[serde(default)]
+    pub industry: Option<String>,
 
-    /// Annual Revenue
-    pub annual_revenue: String,
+    /// Annual Revenue (omit to leave unchanged)
+    #[serde(default)]
+    pub annual_revenue: Option<String>,
 
-    /// Created
-    pub created_date: String,
+    /// Created (omit to leave unchanged)
+    #[serde(default)]
+    pub created_date: Option<String>,
 
 }
 
@@ -241,15 +248,19 @@ pub struct OpportunityStageCreateArgs {
 
 }
 
-/// Arguments for update_opportunity_stage: the row id plus every user column
-/// (a full replace, mirroring the REST API's PUT /api/opportunitystage/{id}).
+/// Arguments for update_opportunity_stage: the row id plus any user columns to
+/// change. A field left out (not just set to an empty value -- genuinely
+/// absent from the call) keeps its current value; the tool fetches the
+/// current row and merges your fields onto it server-side, so you never need
+/// to know or resend a value you're not changing.
 #[derive(Debug, Serialize, Deserialize, JsonSchema)]
 pub struct OpportunityStageUpdateArgs {
     /// Primary key of the Stage row to update.
     pub id: i64,
 
-    /// Name
-    pub name: String,
+    /// Name (omit to leave unchanged)
+    #[serde(default)]
+    pub name: Option<String>,
 
 }
 
@@ -269,15 +280,19 @@ pub struct ActivityTypeCreateArgs {
 
 }
 
-/// Arguments for update_activity_type: the row id plus every user column
-/// (a full replace, mirroring the REST API's PUT /api/activitytype/{id}).
+/// Arguments for update_activity_type: the row id plus any user columns to
+/// change. A field left out (not just set to an empty value -- genuinely
+/// absent from the call) keeps its current value; the tool fetches the
+/// current row and merges your fields onto it server-side, so you never need
+/// to know or resend a value you're not changing.
 #[derive(Debug, Serialize, Deserialize, JsonSchema)]
 pub struct ActivityTypeUpdateArgs {
     /// Primary key of the Activity Type row to update.
     pub id: i64,
 
-    /// Name
-    pub name: String,
+    /// Name (omit to leave unchanged)
+    #[serde(default)]
+    pub name: Option<String>,
 
 }
 
@@ -312,30 +327,39 @@ pub struct ContactCreateArgs {
 
 }
 
-/// Arguments for update_contact: the row id plus every user column
-/// (a full replace, mirroring the REST API's PUT /api/contact/{id}).
+/// Arguments for update_contact: the row id plus any user columns to
+/// change. A field left out (not just set to an empty value -- genuinely
+/// absent from the call) keeps its current value; the tool fetches the
+/// current row and merges your fields onto it server-side, so you never need
+/// to know or resend a value you're not changing.
 #[derive(Debug, Serialize, Deserialize, JsonSchema)]
 pub struct ContactUpdateArgs {
     /// Primary key of the Contact row to update.
     pub id: i64,
 
-    /// Customer -- id of the referenced customer row (see list_customer)
-    pub customer_id: i64,
+    /// Customer -- id of the referenced customer row (see list_customer) (omit to leave unchanged)
+    #[serde(default)]
+    pub customer_id: Option<i64>,
 
-    /// First Name
-    pub first_name: String,
+    /// First Name (omit to leave unchanged)
+    #[serde(default)]
+    pub first_name: Option<String>,
 
-    /// Last Name
-    pub last_name: String,
+    /// Last Name (omit to leave unchanged)
+    #[serde(default)]
+    pub last_name: Option<String>,
 
-    /// Email
-    pub email: String,
+    /// Email (omit to leave unchanged)
+    #[serde(default)]
+    pub email: Option<String>,
 
-    /// Phone
-    pub phone: String,
+    /// Phone (omit to leave unchanged)
+    #[serde(default)]
+    pub phone: Option<String>,
 
-    /// Job Title
-    pub title: String,
+    /// Job Title (omit to leave unchanged)
+    #[serde(default)]
+    pub title: Option<String>,
 
 }
 
@@ -367,27 +391,35 @@ pub struct OpportunityCreateArgs {
 
 }
 
-/// Arguments for update_opportunity: the row id plus every user column
-/// (a full replace, mirroring the REST API's PUT /api/opportunity/{id}).
+/// Arguments for update_opportunity: the row id plus any user columns to
+/// change. A field left out (not just set to an empty value -- genuinely
+/// absent from the call) keeps its current value; the tool fetches the
+/// current row and merges your fields onto it server-side, so you never need
+/// to know or resend a value you're not changing.
 #[derive(Debug, Serialize, Deserialize, JsonSchema)]
 pub struct OpportunityUpdateArgs {
     /// Primary key of the Opportunity row to update.
     pub id: i64,
 
-    /// Customer -- id of the referenced customer row (see list_customer)
-    pub customer_id: i64,
+    /// Customer -- id of the referenced customer row (see list_customer) (omit to leave unchanged)
+    #[serde(default)]
+    pub customer_id: Option<i64>,
 
-    /// Name
-    pub name: String,
+    /// Name (omit to leave unchanged)
+    #[serde(default)]
+    pub name: Option<String>,
 
-    /// Stage -- id of the referenced opportunity_stage row (see list_opportunity_stage)
-    pub stage_id: i64,
+    /// Stage -- id of the referenced opportunity_stage row (see list_opportunity_stage) (omit to leave unchanged)
+    #[serde(default)]
+    pub stage_id: Option<i64>,
 
-    /// Amount
-    pub amount: String,
+    /// Amount (omit to leave unchanged)
+    #[serde(default)]
+    pub amount: Option<String>,
 
-    /// Close Date
-    pub close_date: String,
+    /// Close Date (omit to leave unchanged)
+    #[serde(default)]
+    pub close_date: Option<String>,
 
 }
 
@@ -416,24 +448,31 @@ pub struct ActivityCreateArgs {
 
 }
 
-/// Arguments for update_activity: the row id plus every user column
-/// (a full replace, mirroring the REST API's PUT /api/activity/{id}).
+/// Arguments for update_activity: the row id plus any user columns to
+/// change. A field left out (not just set to an empty value -- genuinely
+/// absent from the call) keeps its current value; the tool fetches the
+/// current row and merges your fields onto it server-side, so you never need
+/// to know or resend a value you're not changing.
 #[derive(Debug, Serialize, Deserialize, JsonSchema)]
 pub struct ActivityUpdateArgs {
     /// Primary key of the Activity row to update.
     pub id: i64,
 
-    /// Contact -- id of the referenced contact row (see list_contact)
-    pub contact_id: i64,
+    /// Contact -- id of the referenced contact row (see list_contact) (omit to leave unchanged)
+    #[serde(default)]
+    pub contact_id: Option<i64>,
 
-    /// Type -- id of the referenced activity_type row (see list_activity_type)
-    pub activity_type_id: i64,
+    /// Type -- id of the referenced activity_type row (see list_activity_type) (omit to leave unchanged)
+    #[serde(default)]
+    pub activity_type_id: Option<i64>,
 
-    /// Notes
-    pub notes: String,
+    /// Notes (omit to leave unchanged)
+    #[serde(default)]
+    pub notes: Option<String>,
 
-    /// Date
-    pub activity_date: String,
+    /// Date (omit to leave unchanged)
+    #[serde(default)]
+    pub activity_date: Option<String>,
 
 }
 
@@ -485,9 +524,9 @@ impl McpServer {
 
         o.set_industry(args.industry);
 
-        o.set_annual_revenue(<rust_decimal::Decimal as std::str::FromStr>::from_str(&args.annual_revenue).map_err(|e| McpError::invalid_params(format!("invalid decimal: {}", e), None))?);
+        o.set_annual_revenue(<rust_decimal::Decimal as std::str::FromStr>::from_str(&args.annual_revenue).map_err(|e| McpError::invalid_params(format!("field 'annual_revenue': invalid decimal (want a plain number like 1234.56): {}", e), None))?);
 
-        o.set_created_date(chrono::NaiveDateTime::parse_from_str(&args.created_date, "%Y-%m-%dT%H:%M:%S%.f").map_err(|e| McpError::invalid_params(format!("invalid timestamp (want YYYY-MM-DDTHH:MM:SS): {}", e), None))?);
+        o.set_created_date(chrono::NaiveDateTime::parse_from_str(&args.created_date, "%Y-%m-%dT%H:%M:%S%.f").map_err(|e| McpError::invalid_params(format!("field 'created_date': invalid timestamp (want YYYY-MM-DDTHH:MM:SS, e.g. 2026-01-15T00:00:00): {}", e), None))?);
 
         run_on_db_thread(principal, move || {
             let mut ctx = LogicContext::for_record(o.base);
@@ -498,7 +537,7 @@ impl McpServer {
         .await
     }
 
-    #[tool(name = "update_customer", description = "Update an existing Customer row (full replace).")]
+    #[tool(name = "update_customer", description = "Update an existing Customer row. Only the fields you pass are changed; omit any field to leave it as-is.")]
     async fn update_customer(
         &self,
         params: Parameters<CustomerUpdateArgs>,
@@ -506,17 +545,48 @@ impl McpServer {
     ) -> Result<Json<Value>, McpError> {
         let args = params.0;
         let id = args.id;
-        let mut o = domain::Customer::new();
-
-        o.set_name(args.name);
-
-        o.set_industry(args.industry);
-
-        o.set_annual_revenue(<rust_decimal::Decimal as std::str::FromStr>::from_str(&args.annual_revenue).map_err(|e| McpError::invalid_params(format!("invalid decimal: {}", e), None))?);
-
-        o.set_created_date(chrono::NaiveDateTime::parse_from_str(&args.created_date, "%Y-%m-%dT%H:%M:%S%.f").map_err(|e| McpError::invalid_params(format!("invalid timestamp (want YYYY-MM-DDTHH:MM:SS): {}", e), None))?);
-
         run_on_db_thread(principal, move || {
+            // A partial update merged onto the current row server-side,
+            // rather than requiring the caller to resend every column
+            // (the original design): an LLM is good at "change the industry
+            // to Finance" but unreliable at byte-exact-replaying a decimal or
+            // timestamp field it only ever saw rendered as JSON -- which is
+            // exactly how this surfaced: two straight `invalid decimal`/
+            // `invalid timestamp` tool errors from an update that only meant
+            // to touch one unrelated field, while the model told the user it
+            // had succeeded anyway. Fetching the row here and only
+            // overwriting fields the caller actually provided removes that
+            // whole failure mode: an untouched field is never round-tripped
+            // through the model at all.
+            let mut get_ctx = LogicContext::for_id(id);
+            let current = object_exec("customer", "get", &mut get_ctx).map_err(to_mcp_error)?;
+            if current.is_null() {
+                return Err(McpError::invalid_params(format!("no Customer row with id {}", id), None));
+            }
+            let mut record = BaseObject::new();
+            if let Value::Object(map) = current {
+                for (k, v) in map {
+                    record.set(&k, v);
+                }
+            }
+            let mut o = domain::Customer::from_base(record);
+
+            if let Some(v) = args.name {
+                o.set_name(v);
+            }
+
+            if let Some(v) = args.industry {
+                o.set_industry(v);
+            }
+
+            if let Some(v) = args.annual_revenue {
+                o.set_annual_revenue(<rust_decimal::Decimal as std::str::FromStr>::from_str(&v).map_err(|e| McpError::invalid_params(format!("field 'annual_revenue': invalid decimal (want a plain number like 1234.56): {}", e), None))?);
+            }
+
+            if let Some(v) = args.created_date {
+                o.set_created_date(chrono::NaiveDateTime::parse_from_str(&v, "%Y-%m-%dT%H:%M:%S%.f").map_err(|e| McpError::invalid_params(format!("field 'created_date': invalid timestamp (want YYYY-MM-DDTHH:MM:SS, e.g. 2026-01-15T00:00:00): {}", e), None))?);
+            }
+
             let mut ctx = LogicContext::for_record(o.base);
             ctx.set_arg("id", Value::from(id));
             object_exec("customer", "update", &mut ctx)
@@ -594,7 +664,7 @@ impl McpServer {
         .await
     }
 
-    #[tool(name = "update_opportunity_stage", description = "Update an existing Stage row (full replace).")]
+    #[tool(name = "update_opportunity_stage", description = "Update an existing Stage row. Only the fields you pass are changed; omit any field to leave it as-is.")]
     async fn update_opportunitystage(
         &self,
         params: Parameters<OpportunityStageUpdateArgs>,
@@ -602,11 +672,36 @@ impl McpServer {
     ) -> Result<Json<Value>, McpError> {
         let args = params.0;
         let id = args.id;
-        let mut o = domain::OpportunityStage::new();
-
-        o.set_name(args.name);
-
         run_on_db_thread(principal, move || {
+            // A partial update merged onto the current row server-side,
+            // rather than requiring the caller to resend every column
+            // (the original design): an LLM is good at "change the industry
+            // to Finance" but unreliable at byte-exact-replaying a decimal or
+            // timestamp field it only ever saw rendered as JSON -- which is
+            // exactly how this surfaced: two straight `invalid decimal`/
+            // `invalid timestamp` tool errors from an update that only meant
+            // to touch one unrelated field, while the model told the user it
+            // had succeeded anyway. Fetching the row here and only
+            // overwriting fields the caller actually provided removes that
+            // whole failure mode: an untouched field is never round-tripped
+            // through the model at all.
+            let mut get_ctx = LogicContext::for_id(id);
+            let current = object_exec("opportunitystage", "get", &mut get_ctx).map_err(to_mcp_error)?;
+            if current.is_null() {
+                return Err(McpError::invalid_params(format!("no Stage row with id {}", id), None));
+            }
+            let mut record = BaseObject::new();
+            if let Value::Object(map) = current {
+                for (k, v) in map {
+                    record.set(&k, v);
+                }
+            }
+            let mut o = domain::OpportunityStage::from_base(record);
+
+            if let Some(v) = args.name {
+                o.set_name(v);
+            }
+
             let mut ctx = LogicContext::for_record(o.base);
             ctx.set_arg("id", Value::from(id));
             object_exec("opportunitystage", "update", &mut ctx)
@@ -684,7 +779,7 @@ impl McpServer {
         .await
     }
 
-    #[tool(name = "update_activity_type", description = "Update an existing Activity Type row (full replace).")]
+    #[tool(name = "update_activity_type", description = "Update an existing Activity Type row. Only the fields you pass are changed; omit any field to leave it as-is.")]
     async fn update_activitytype(
         &self,
         params: Parameters<ActivityTypeUpdateArgs>,
@@ -692,11 +787,36 @@ impl McpServer {
     ) -> Result<Json<Value>, McpError> {
         let args = params.0;
         let id = args.id;
-        let mut o = domain::ActivityType::new();
-
-        o.set_name(args.name);
-
         run_on_db_thread(principal, move || {
+            // A partial update merged onto the current row server-side,
+            // rather than requiring the caller to resend every column
+            // (the original design): an LLM is good at "change the industry
+            // to Finance" but unreliable at byte-exact-replaying a decimal or
+            // timestamp field it only ever saw rendered as JSON -- which is
+            // exactly how this surfaced: two straight `invalid decimal`/
+            // `invalid timestamp` tool errors from an update that only meant
+            // to touch one unrelated field, while the model told the user it
+            // had succeeded anyway. Fetching the row here and only
+            // overwriting fields the caller actually provided removes that
+            // whole failure mode: an untouched field is never round-tripped
+            // through the model at all.
+            let mut get_ctx = LogicContext::for_id(id);
+            let current = object_exec("activitytype", "get", &mut get_ctx).map_err(to_mcp_error)?;
+            if current.is_null() {
+                return Err(McpError::invalid_params(format!("no Activity Type row with id {}", id), None));
+            }
+            let mut record = BaseObject::new();
+            if let Value::Object(map) = current {
+                for (k, v) in map {
+                    record.set(&k, v);
+                }
+            }
+            let mut o = domain::ActivityType::from_base(record);
+
+            if let Some(v) = args.name {
+                o.set_name(v);
+            }
+
             let mut ctx = LogicContext::for_record(o.base);
             ctx.set_arg("id", Value::from(id));
             object_exec("activitytype", "update", &mut ctx)
@@ -784,7 +904,7 @@ impl McpServer {
         .await
     }
 
-    #[tool(name = "update_contact", description = "Update an existing Contact row (full replace).")]
+    #[tool(name = "update_contact", description = "Update an existing Contact row. Only the fields you pass are changed; omit any field to leave it as-is.")]
     async fn update_contact(
         &self,
         params: Parameters<ContactUpdateArgs>,
@@ -792,21 +912,56 @@ impl McpServer {
     ) -> Result<Json<Value>, McpError> {
         let args = params.0;
         let id = args.id;
-        let mut o = domain::Contact::new();
-
-        o.set_customer_id(args.customer_id);
-
-        o.set_first_name(args.first_name);
-
-        o.set_last_name(args.last_name);
-
-        o.set_email(args.email);
-
-        o.set_phone(args.phone);
-
-        o.set_title(args.title);
-
         run_on_db_thread(principal, move || {
+            // A partial update merged onto the current row server-side,
+            // rather than requiring the caller to resend every column
+            // (the original design): an LLM is good at "change the industry
+            // to Finance" but unreliable at byte-exact-replaying a decimal or
+            // timestamp field it only ever saw rendered as JSON -- which is
+            // exactly how this surfaced: two straight `invalid decimal`/
+            // `invalid timestamp` tool errors from an update that only meant
+            // to touch one unrelated field, while the model told the user it
+            // had succeeded anyway. Fetching the row here and only
+            // overwriting fields the caller actually provided removes that
+            // whole failure mode: an untouched field is never round-tripped
+            // through the model at all.
+            let mut get_ctx = LogicContext::for_id(id);
+            let current = object_exec("contact", "get", &mut get_ctx).map_err(to_mcp_error)?;
+            if current.is_null() {
+                return Err(McpError::invalid_params(format!("no Contact row with id {}", id), None));
+            }
+            let mut record = BaseObject::new();
+            if let Value::Object(map) = current {
+                for (k, v) in map {
+                    record.set(&k, v);
+                }
+            }
+            let mut o = domain::Contact::from_base(record);
+
+            if let Some(v) = args.customer_id {
+                o.set_customer_id(v);
+            }
+
+            if let Some(v) = args.first_name {
+                o.set_first_name(v);
+            }
+
+            if let Some(v) = args.last_name {
+                o.set_last_name(v);
+            }
+
+            if let Some(v) = args.email {
+                o.set_email(v);
+            }
+
+            if let Some(v) = args.phone {
+                o.set_phone(v);
+            }
+
+            if let Some(v) = args.title {
+                o.set_title(v);
+            }
+
             let mut ctx = LogicContext::for_record(o.base);
             ctx.set_arg("id", Value::from(id));
             object_exec("contact", "update", &mut ctx)
@@ -879,9 +1034,9 @@ impl McpServer {
 
         o.set_stage_id(args.stage_id);
 
-        o.set_amount(<rust_decimal::Decimal as std::str::FromStr>::from_str(&args.amount).map_err(|e| McpError::invalid_params(format!("invalid decimal: {}", e), None))?);
+        o.set_amount(<rust_decimal::Decimal as std::str::FromStr>::from_str(&args.amount).map_err(|e| McpError::invalid_params(format!("field 'amount': invalid decimal (want a plain number like 1234.56): {}", e), None))?);
 
-        o.set_close_date(chrono::NaiveDateTime::parse_from_str(&args.close_date, "%Y-%m-%dT%H:%M:%S%.f").map_err(|e| McpError::invalid_params(format!("invalid timestamp (want YYYY-MM-DDTHH:MM:SS): {}", e), None))?);
+        o.set_close_date(chrono::NaiveDateTime::parse_from_str(&args.close_date, "%Y-%m-%dT%H:%M:%S%.f").map_err(|e| McpError::invalid_params(format!("field 'close_date': invalid timestamp (want YYYY-MM-DDTHH:MM:SS, e.g. 2026-01-15T00:00:00): {}", e), None))?);
 
         run_on_db_thread(principal, move || {
             let mut ctx = LogicContext::for_record(o.base);
@@ -892,7 +1047,7 @@ impl McpServer {
         .await
     }
 
-    #[tool(name = "update_opportunity", description = "Update an existing Opportunity row (full replace).")]
+    #[tool(name = "update_opportunity", description = "Update an existing Opportunity row. Only the fields you pass are changed; omit any field to leave it as-is.")]
     async fn update_opportunity(
         &self,
         params: Parameters<OpportunityUpdateArgs>,
@@ -900,19 +1055,52 @@ impl McpServer {
     ) -> Result<Json<Value>, McpError> {
         let args = params.0;
         let id = args.id;
-        let mut o = domain::Opportunity::new();
-
-        o.set_customer_id(args.customer_id);
-
-        o.set_name(args.name);
-
-        o.set_stage_id(args.stage_id);
-
-        o.set_amount(<rust_decimal::Decimal as std::str::FromStr>::from_str(&args.amount).map_err(|e| McpError::invalid_params(format!("invalid decimal: {}", e), None))?);
-
-        o.set_close_date(chrono::NaiveDateTime::parse_from_str(&args.close_date, "%Y-%m-%dT%H:%M:%S%.f").map_err(|e| McpError::invalid_params(format!("invalid timestamp (want YYYY-MM-DDTHH:MM:SS): {}", e), None))?);
-
         run_on_db_thread(principal, move || {
+            // A partial update merged onto the current row server-side,
+            // rather than requiring the caller to resend every column
+            // (the original design): an LLM is good at "change the industry
+            // to Finance" but unreliable at byte-exact-replaying a decimal or
+            // timestamp field it only ever saw rendered as JSON -- which is
+            // exactly how this surfaced: two straight `invalid decimal`/
+            // `invalid timestamp` tool errors from an update that only meant
+            // to touch one unrelated field, while the model told the user it
+            // had succeeded anyway. Fetching the row here and only
+            // overwriting fields the caller actually provided removes that
+            // whole failure mode: an untouched field is never round-tripped
+            // through the model at all.
+            let mut get_ctx = LogicContext::for_id(id);
+            let current = object_exec("opportunity", "get", &mut get_ctx).map_err(to_mcp_error)?;
+            if current.is_null() {
+                return Err(McpError::invalid_params(format!("no Opportunity row with id {}", id), None));
+            }
+            let mut record = BaseObject::new();
+            if let Value::Object(map) = current {
+                for (k, v) in map {
+                    record.set(&k, v);
+                }
+            }
+            let mut o = domain::Opportunity::from_base(record);
+
+            if let Some(v) = args.customer_id {
+                o.set_customer_id(v);
+            }
+
+            if let Some(v) = args.name {
+                o.set_name(v);
+            }
+
+            if let Some(v) = args.stage_id {
+                o.set_stage_id(v);
+            }
+
+            if let Some(v) = args.amount {
+                o.set_amount(<rust_decimal::Decimal as std::str::FromStr>::from_str(&v).map_err(|e| McpError::invalid_params(format!("field 'amount': invalid decimal (want a plain number like 1234.56): {}", e), None))?);
+            }
+
+            if let Some(v) = args.close_date {
+                o.set_close_date(chrono::NaiveDateTime::parse_from_str(&v, "%Y-%m-%dT%H:%M:%S%.f").map_err(|e| McpError::invalid_params(format!("field 'close_date': invalid timestamp (want YYYY-MM-DDTHH:MM:SS, e.g. 2026-01-15T00:00:00): {}", e), None))?);
+            }
+
             let mut ctx = LogicContext::for_record(o.base);
             ctx.set_arg("id", Value::from(id));
             object_exec("opportunity", "update", &mut ctx)
@@ -985,7 +1173,7 @@ impl McpServer {
 
         o.set_notes(args.notes);
 
-        o.set_activity_date(chrono::NaiveDateTime::parse_from_str(&args.activity_date, "%Y-%m-%dT%H:%M:%S%.f").map_err(|e| McpError::invalid_params(format!("invalid timestamp (want YYYY-MM-DDTHH:MM:SS): {}", e), None))?);
+        o.set_activity_date(chrono::NaiveDateTime::parse_from_str(&args.activity_date, "%Y-%m-%dT%H:%M:%S%.f").map_err(|e| McpError::invalid_params(format!("field 'activity_date': invalid timestamp (want YYYY-MM-DDTHH:MM:SS, e.g. 2026-01-15T00:00:00): {}", e), None))?);
 
         run_on_db_thread(principal, move || {
             let mut ctx = LogicContext::for_record(o.base);
@@ -996,7 +1184,7 @@ impl McpServer {
         .await
     }
 
-    #[tool(name = "update_activity", description = "Update an existing Activity row (full replace).")]
+    #[tool(name = "update_activity", description = "Update an existing Activity row. Only the fields you pass are changed; omit any field to leave it as-is.")]
     async fn update_activity(
         &self,
         params: Parameters<ActivityUpdateArgs>,
@@ -1004,17 +1192,48 @@ impl McpServer {
     ) -> Result<Json<Value>, McpError> {
         let args = params.0;
         let id = args.id;
-        let mut o = domain::Activity::new();
-
-        o.set_contact_id(args.contact_id);
-
-        o.set_activity_type_id(args.activity_type_id);
-
-        o.set_notes(args.notes);
-
-        o.set_activity_date(chrono::NaiveDateTime::parse_from_str(&args.activity_date, "%Y-%m-%dT%H:%M:%S%.f").map_err(|e| McpError::invalid_params(format!("invalid timestamp (want YYYY-MM-DDTHH:MM:SS): {}", e), None))?);
-
         run_on_db_thread(principal, move || {
+            // A partial update merged onto the current row server-side,
+            // rather than requiring the caller to resend every column
+            // (the original design): an LLM is good at "change the industry
+            // to Finance" but unreliable at byte-exact-replaying a decimal or
+            // timestamp field it only ever saw rendered as JSON -- which is
+            // exactly how this surfaced: two straight `invalid decimal`/
+            // `invalid timestamp` tool errors from an update that only meant
+            // to touch one unrelated field, while the model told the user it
+            // had succeeded anyway. Fetching the row here and only
+            // overwriting fields the caller actually provided removes that
+            // whole failure mode: an untouched field is never round-tripped
+            // through the model at all.
+            let mut get_ctx = LogicContext::for_id(id);
+            let current = object_exec("activity", "get", &mut get_ctx).map_err(to_mcp_error)?;
+            if current.is_null() {
+                return Err(McpError::invalid_params(format!("no Activity row with id {}", id), None));
+            }
+            let mut record = BaseObject::new();
+            if let Value::Object(map) = current {
+                for (k, v) in map {
+                    record.set(&k, v);
+                }
+            }
+            let mut o = domain::Activity::from_base(record);
+
+            if let Some(v) = args.contact_id {
+                o.set_contact_id(v);
+            }
+
+            if let Some(v) = args.activity_type_id {
+                o.set_activity_type_id(v);
+            }
+
+            if let Some(v) = args.notes {
+                o.set_notes(v);
+            }
+
+            if let Some(v) = args.activity_date {
+                o.set_activity_date(chrono::NaiveDateTime::parse_from_str(&v, "%Y-%m-%dT%H:%M:%S%.f").map_err(|e| McpError::invalid_params(format!("field 'activity_date': invalid timestamp (want YYYY-MM-DDTHH:MM:SS, e.g. 2026-01-15T00:00:00): {}", e), None))?);
+            }
+
             let mut ctx = LogicContext::for_record(o.base);
             ctx.set_arg("id", Value::from(id));
             object_exec("activity", "update", &mut ctx)
@@ -1111,8 +1330,8 @@ impl ServerHandler for McpServer {
             .with_instructions(
                 "Tools for the crm application's data. Each object has list_/get_/create_/update_/delete_ \
                  tools; foreign-key arguments take the id of a row from the referenced object's list_ tool. \
-                 list_ results are paged ({ total, offset, limit, rows }). update_ is a full replace: get_ the \
-                 row first and send back every field.",
+                 list_ results are paged ({ total, offset, limit, rows }). update_ is a partial update: pass only \
+                 the fields you want to change, and omit the rest -- they keep their current value.",
             )
     }
 
