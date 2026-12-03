@@ -32,6 +32,13 @@ pub mod activity_type {
 }
 pub use activity_type::*;
     
+pub mod activity_status {
+    // `use common::*;` is provided by the included generated file.
+    include!("ActivityStatus.generated.rs");
+    include!("../../../usr/shared/domain/ActivityStatus.user.rs");
+}
+pub use activity_status::*;
+    
 pub mod org {
     // `use common::*;` is provided by the included generated file.
     include!("Org.generated.rs");
@@ -269,6 +276,13 @@ pub mod exec_log {
     include!("../../../usr/shared/domain/ExecLog.user.rs");
 }
 pub use exec_log::*;
+    
+pub mod agent_tool_call {
+    // `use common::*;` is provided by the included generated file.
+    include!("AgentToolCall.generated.rs");
+    include!("../../../usr/shared/domain/AgentToolCall.user.rs");
+}
+pub use agent_tool_call::*;
     
 // ---- core enum modules ------------------------------------------------------
 // These enums (WorkflowType, ExecStatus, ScriptType, ServerNodeType,

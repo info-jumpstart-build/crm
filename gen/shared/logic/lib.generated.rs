@@ -97,6 +97,12 @@ pub mod activity_type_logic {
 }
 pub use activity_type_logic::*;
     
+pub mod activity_status_logic {
+    include!("ActivityStatusLogic.generated.rs");
+    include!("../../../usr/shared/logic/ActivityStatusLogic.user.rs");
+}
+pub use activity_status_logic::*;
+    
 pub mod org_logic {
     include!("OrgLogic.generated.rs");
     include!("../../../usr/shared/logic/OrgLogic.user.rs");
@@ -300,4 +306,10 @@ pub mod exec_log_logic {
     include!("../../../usr/shared/logic/ExecLogLogic.user.rs");
 }
 pub use exec_log_logic::*;
+    
+pub mod agent_tool_call_logic {
+    include!("AgentToolCallLogic.generated.rs");
+    include!("../../../usr/shared/logic/AgentToolCallLogic.user.rs");
+}
+pub use agent_tool_call_logic::*;
     

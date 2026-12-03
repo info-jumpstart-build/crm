@@ -264,6 +264,48 @@ if ($LASTEXITCODE -ne 0) {
     exit $LASTEXITCODE
 }
         
+Write-Host "Executing: ActivityStatus.table.generated.sql"
+$sqlFile = ".\ActivityStatus.table.generated.sql"
+if (-not (Test-Path $sqlFile)) {
+    Write-Warning "SQL file not found, skipping: $sqlFile"
+    continue
+}
+
+psql --host=$server --port=$port --dbname=$database --username=$username --file="$sqlFile"
+if ($LASTEXITCODE -ne 0) {
+    Write-Error "Failed to execute: $sqlFile"
+    Write-Error "Check the SQL file for syntax errors and ensure the database connection is working."
+    exit $LASTEXITCODE
+}
+        
+Write-Host "Executing: ActivityStatus.sequence.generated.sql"
+$sqlFile = ".\ActivityStatus.sequence.generated.sql"
+if (-not (Test-Path $sqlFile)) {
+    Write-Warning "SQL file not found, skipping: $sqlFile"
+    continue
+}
+
+psql --host=$server --port=$port --dbname=$database --username=$username --file="$sqlFile"
+if ($LASTEXITCODE -ne 0) {
+    Write-Error "Failed to execute: $sqlFile"
+    Write-Error "Check the SQL file for syntax errors and ensure the database connection is working."
+    exit $LASTEXITCODE
+}
+        
+Write-Host "Executing: ActivityStatus.rwkindex.generated.sql"
+$sqlFile = ".\ActivityStatus.rwkindex.generated.sql"
+if (-not (Test-Path $sqlFile)) {
+    Write-Warning "SQL file not found, skipping: $sqlFile"
+    continue
+}
+
+psql --host=$server --port=$port --dbname=$database --username=$username --file="$sqlFile"
+if ($LASTEXITCODE -ne 0) {
+    Write-Error "Failed to execute: $sqlFile"
+    Write-Error "Check the SQL file for syntax errors and ensure the database connection is working."
+    exit $LASTEXITCODE
+}
+        
 Write-Host "Executing: Org.table.generated.sql"
 $sqlFile = ".\Org.table.generated.sql"
 if (-not (Test-Path $sqlFile)) {
@@ -1680,6 +1722,48 @@ if ($LASTEXITCODE -ne 0) {
         
 Write-Host "Executing: ExecLog.rwkindex.generated.sql"
 $sqlFile = ".\ExecLog.rwkindex.generated.sql"
+if (-not (Test-Path $sqlFile)) {
+    Write-Warning "SQL file not found, skipping: $sqlFile"
+    continue
+}
+
+psql --host=$server --port=$port --dbname=$database --username=$username --file="$sqlFile"
+if ($LASTEXITCODE -ne 0) {
+    Write-Error "Failed to execute: $sqlFile"
+    Write-Error "Check the SQL file for syntax errors and ensure the database connection is working."
+    exit $LASTEXITCODE
+}
+        
+Write-Host "Executing: AgentToolCall.table.generated.sql"
+$sqlFile = ".\AgentToolCall.table.generated.sql"
+if (-not (Test-Path $sqlFile)) {
+    Write-Warning "SQL file not found, skipping: $sqlFile"
+    continue
+}
+
+psql --host=$server --port=$port --dbname=$database --username=$username --file="$sqlFile"
+if ($LASTEXITCODE -ne 0) {
+    Write-Error "Failed to execute: $sqlFile"
+    Write-Error "Check the SQL file for syntax errors and ensure the database connection is working."
+    exit $LASTEXITCODE
+}
+        
+Write-Host "Executing: AgentToolCall.sequence.generated.sql"
+$sqlFile = ".\AgentToolCall.sequence.generated.sql"
+if (-not (Test-Path $sqlFile)) {
+    Write-Warning "SQL file not found, skipping: $sqlFile"
+    continue
+}
+
+psql --host=$server --port=$port --dbname=$database --username=$username --file="$sqlFile"
+if ($LASTEXITCODE -ne 0) {
+    Write-Error "Failed to execute: $sqlFile"
+    Write-Error "Check the SQL file for syntax errors and ensure the database connection is working."
+    exit $LASTEXITCODE
+}
+        
+Write-Host "Executing: AgentToolCall.rwkindex.generated.sql"
+$sqlFile = ".\AgentToolCall.rwkindex.generated.sql"
 if (-not (Test-Path $sqlFile)) {
     Write-Warning "SQL file not found, skipping: $sqlFile"
     continue

@@ -40,6 +40,7 @@ const TABLES: &[&str] = &[
     "customer",
     "opportunitystage",
     "activitytype",
+    "activitystatus",
     "org",
     "operation",
     "oprole",
@@ -74,6 +75,7 @@ const TABLES: &[&str] = &[
     "oprolemember",
     "workflow",
     "execlog",
+    "agenttoolcall",
 ];
 
 fn main() {

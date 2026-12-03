@@ -23,6 +23,7 @@ const TABLES: &[&str] = &[
     "customer",
     "opportunitystage",
     "activitytype",
+    "activitystatus",
     "org",
     "operation",
     "oprole",
@@ -57,6 +58,7 @@ const TABLES: &[&str] = &[
     "oprolemember",
     "workflow",
     "execlog",
+    "agenttoolcall",
 ];
 
 fn main() {
@@ -114,6 +116,7 @@ fn export_table(table: &str, output: &str) -> Result<usize, String> {
         "customer" => export_object::<domain::customer::Customer>(output),
         "opportunitystage" => export_object::<domain::opportunity_stage::OpportunityStage>(output),
         "activitytype" => export_object::<domain::activity_type::ActivityType>(output),
+        "activitystatus" => export_object::<domain::activity_status::ActivityStatus>(output),
         "org" => export_object::<domain::org::Org>(output),
         "operation" => export_object::<domain::operation::Operation>(output),
         "oprole" => export_object::<domain::op_role::OpRole>(output),
@@ -148,6 +151,7 @@ fn export_table(table: &str, output: &str) -> Result<usize, String> {
         "oprolemember" => export_object::<domain::op_role_member::OpRoleMember>(output),
         "workflow" => export_object::<domain::workflow::Workflow>(output),
         "execlog" => export_object::<domain::exec_log::ExecLog>(output),
+        "agenttoolcall" => export_object::<domain::agent_tool_call::AgentToolCall>(output),
         _ => Err(format!("Unknown table '{}'", table)),
     }
 }

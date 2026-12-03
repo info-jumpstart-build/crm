@@ -6,6 +6,7 @@ CREATE TABLE app.activity (
 		activity_type_id BIGINT  not null,
 		notes TEXT ,
 		activity_date TIMESTAMP  not null,
+		activity_status_id BIGINT  not null,
 		is_active integer  not null,
 		created_by varchar(50)  not null,
 		last_updated timestamp  not null,

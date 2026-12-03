@@ -44,7 +44,7 @@ impl ActivityLogic {
     pub(crate) fn get(&self, id: i64) -> Result<Option<Activity>, LogicError> {
         Logger::debug(format!("Processing ActivityLogic get ID={}", id));
         let sql = format!(
-            "SELECT id, contact_id, activity_type_id, notes, activity_date, is_active, created_by, last_updated, last_updated_by, txn_id FROM app.activity WHERE id = {} AND is_active = 1",
+            "SELECT id, contact_id, activity_type_id, notes, activity_date, activity_status_id, is_active, created_by, last_updated, last_updated_by, txn_id FROM app.activity WHERE id = {} AND is_active = 1",
             id
         );
         Ok(DBPersist::select_into::<Activity>(&sql, "default")?
@@ -67,7 +67,7 @@ impl ActivityLogic {
 
     pub(crate) fn history(&self, id: i64) -> Result<Vec<ActivityHistory>, LogicError> {
         let sql = format!(
-            "SELECT id, contact_id, activity_type_id, notes, activity_date, is_active, created_by, last_updated, last_updated_by, txn_id FROM app.activity WHERE id = {} ORDER BY txn_id DESC",
+            "SELECT id, contact_id, activity_type_id, notes, activity_date, activity_status_id, is_active, created_by, last_updated, last_updated_by, txn_id FROM app.activity WHERE id = {} ORDER BY txn_id DESC",
             id
         );
         Ok(DBPersist::select_into::<ActivityHistory>(&sql, "default")?)

@@ -26,6 +26,10 @@ pub use opportunity_stage_test::*;
 mod activity_type_test;
 pub use activity_type_test::*;
     
+#[path = "ActivityStatus.test.generated.rs"]
+mod activity_status_test;
+pub use activity_status_test::*;
+    
 #[path = "Org.test.generated.rs"]
 mod org_test;
 pub use org_test::*;
@@ -162,6 +166,10 @@ pub use workflow_test::*;
 mod exec_log_test;
 pub use exec_log_test::*;
     
+#[path = "AgentToolCall.test.generated.rs"]
+mod agent_tool_call_test;
+pub use agent_tool_call_test::*;
+    
 use common::*;
 use domain::*;
 use logic::*;
@@ -253,6 +261,12 @@ fn run() -> Result<(), LogicError> {
     ActivityTypeTest::test_update()?;
     ActivityTypeTest::test_insert()?;
     ActivityTypeTest::test_update()?;
+    
+    Logger::info("Testing ActivityStatus");
+    ActivityStatusTest::test_insert()?;
+    ActivityStatusTest::test_update()?;
+    ActivityStatusTest::test_insert()?;
+    ActivityStatusTest::test_update()?;
     
     Logger::info("Testing Org");
     OrgTest::test_insert()?;

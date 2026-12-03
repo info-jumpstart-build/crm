@@ -21,8 +21,11 @@ crm,app,opportunity,,,amount,Amount,,,,5,NULL,0,YES,NUMERIC,decimal,NULL,,1
 crm,app,opportunity,,,close_date,Close Date,,,,6,NULL,0,YES,DATE,date,NULL,,1
 crm,app,activity_type,Activity Type,Reference,id,Activity Type ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,0
 crm,app,activity_type,,,name,Name,,,,2,NULL,1,NO,VARCHAR,nvarchar,50,,0
+crm,app,activity_status,Activity Status,Reference,id,Activity Status ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,0
+crm,app,activity_status,,,name,Name,,,,2,NULL,1,NO,VARCHAR,nvarchar,50,,0
 crm,app,activity,Activity,Sales,id,Activity ID,,,,1,NULL,0,NO,BIGINT,bigint,NULL,,1
 crm,app,activity,,,contact_id,Contact,parent,contact,,2,NULL,1,NO,BIGINT,bigint,NULL,,1
 crm,app,activity,,,activity_type_id,Type,enum,activity_type,,3,1,0,NO,BIGINT,bigint,NULL,,1
 crm,app,activity,,,notes,Notes,,,,4,NULL,0,YES,TEXT,nvarchar,NULL,,1
 crm,app,activity,,,activity_date,Date,,,,5,(getdate()),1,NO,TIMESTAMP,datetime,NULL,,1
+crm,app,activity,,,activity_status_id,Status,enum,activity_status,,6,101,0,NO,BIGINT,bigint,NULL,,1

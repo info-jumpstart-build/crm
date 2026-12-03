@@ -129,6 +129,9 @@ def main():
         './ActivityType.table.generated.sql',
         './ActivityType.sequence.generated.sql',
         './ActivityType.rwkindex.generated.sql',
+        './ActivityStatus.table.generated.sql',
+        './ActivityStatus.sequence.generated.sql',
+        './ActivityStatus.rwkindex.generated.sql',
         './Org.table.generated.sql',
         './Org.sequence.generated.sql',
         './Org.rwkindex.generated.sql',
@@ -231,6 +234,9 @@ def main():
         './ExecLog.table.generated.sql',
         './ExecLog.sequence.generated.sql',
         './ExecLog.rwkindex.generated.sql',
+        './AgentToolCall.table.generated.sql',
+        './AgentToolCall.sequence.generated.sql',
+        './AgentToolCall.rwkindex.generated.sql',
     ]
     
     for sql_file in sql_files:

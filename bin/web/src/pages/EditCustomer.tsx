@@ -11,9 +11,9 @@ import "../styles/editForm.css";
 export interface Customer {
   id: number;
   name: string;
-  industry: string;
-  annual_revenue: number;
-  created_date: string;
+  industry: string | null;
+  annual_revenue: number | null;
+  created_date: string | null;
   is_active: number;
   created_by: string;
   last_updated: string;
@@ -75,19 +75,20 @@ interface FormField {
   fkVar: string;
   isGlobal: boolean;
   isId: boolean;
+  isNullable: boolean;
 }
 
 const FORM_FIELDS: FormField[] = [
-  { key: "id", label: "Customer ID", kind: "number", fkVar: "", isGlobal: false, isId: true },
-  { key: "name", label: "Name", kind: "string", fkVar: "", isGlobal: false, isId: false },
-  { key: "industry", label: "Industry", kind: "string", fkVar: "", isGlobal: false, isId: false },
-  { key: "annual_revenue", label: "Annual Revenue", kind: "number", fkVar: "", isGlobal: false, isId: false },
-  { key: "created_date", label: "Created", kind: "date", fkVar: "", isGlobal: false, isId: false },
-  { key: "is_active", label: "Active", kind: "number", fkVar: "", isGlobal: true, isId: false },
-  { key: "created_by", label: "Created By", kind: "string", fkVar: "", isGlobal: true, isId: false },
-  { key: "last_updated", label: "Last Updated", kind: "date", fkVar: "", isGlobal: true, isId: false },
-  { key: "last_updated_by", label: "Last Updated By", kind: "string", fkVar: "", isGlobal: true, isId: false },
-  { key: "txn_id", label: "Txn Id", kind: "number", fkVar: "", isGlobal: true, isId: false },
+  { key: "id", label: "Customer ID", kind: "number", fkVar: "", isGlobal: false, isId: true, isNullable: false },
+  { key: "name", label: "Name", kind: "string", fkVar: "", isGlobal: false, isId: false, isNullable: false },
+  { key: "industry", label: "Industry", kind: "string", fkVar: "", isGlobal: false, isId: false, isNullable: true },
+  { key: "annual_revenue", label: "Annual Revenue", kind: "number", fkVar: "", isGlobal: false, isId: false, isNullable: true },
+  { key: "created_date", label: "Created", kind: "date", fkVar: "", isGlobal: false, isId: false, isNullable: true },
+  { key: "is_active", label: "Active", kind: "number", fkVar: "", isGlobal: true, isId: false, isNullable: false },
+  { key: "created_by", label: "Created By", kind: "string", fkVar: "", isGlobal: true, isId: false, isNullable: false },
+  { key: "last_updated", label: "Last Updated", kind: "date", fkVar: "", isGlobal: true, isId: false, isNullable: false },
+  { key: "last_updated_by", label: "Last Updated By", kind: "string", fkVar: "", isGlobal: true, isId: false, isNullable: false },
+  { key: "txn_id", label: "Txn Id", kind: "number", fkVar: "", isGlobal: true, isId: false, isNullable: false },
 ];
 
 const OWN_COLUMNS: DataTableColumn[] = [
@@ -137,15 +138,32 @@ function formatReadOnlyValue(value: unknown): string {
   return String(value);
 }
 
-function defaultValueForKind(kind: FormField["kind"]): string | number | boolean {
+// `null` for a nullable enum/FK field left unselected -- not `0`. Early on,
+// this defaulted every "enum" field to `0` unconditionally, which is a real
+// row id-shaped value, not an absence: the `<select>` below happened to
+// *display* as "-- Select --" for it too (0 matches no real `<option>`, so
+// the browser just falls back to showing the first one), so the field
+// looked empty while silently carrying 0 all the way into the INSERT --
+// landing in a FK column that doesn't enforce referential integrity, so it
+// never errored, it just left that row's joined display columns (e.g. a
+// status name/image) permanently blank. A nullable field now defaults to
+// (and can be explicitly reset to) `null`, which actually serializes as
+// JSON null -- what an `Option<_>` column on the Rust side expects for
+// "no value," rather than a number that happens to match no real row.
+function defaultValueForKind(kind: FormField["kind"], isNullable: boolean): string | number | boolean | null {
   switch (kind) {
-    case "number":
+    // Only a "enum" (FK/parent) field's 0 is a phantom row reference --
+    // plain "number" fields (e.g. a sort sequence) have no such row to
+    // misreference, so 0 stays a perfectly good default regardless of
+    // nullability.
     case "enum":
+      return isNullable ? null : 0;
+    case "number":
       return 0;
     case "boolean":
       return false;
     default:
-      return "";
+      return isNullable ? null : "";
   }
 }
 
@@ -157,7 +175,7 @@ function createEmptyCustomer(): Customer {
   // written to avoid a bare angle bracket following an identifier.
   const obj: { [key: string]: unknown } = {};
   for (const field of FORM_FIELDS) {
-    obj[field.key] = defaultValueForKind(field.kind);
+    obj[field.key] = defaultValueForKind(field.kind, field.isNullable);
   }
   return obj as unknown as Customer;
 }
@@ -265,7 +283,7 @@ export default function EditCustomer() {
     };
   }, [api]);
 
-  function setField(key: string, value: string | number | boolean) {
+  function setField(key: string, value: string | number | boolean | null) {
     setFormData((current) => ({ ...current, [key]: value }));
   }
 
@@ -348,7 +366,9 @@ export default function EditCustomer() {
                           id={field.key}
                           className="form-control"
                           value={String(values[field.key] ?? "")}
-                          onChange={(e) => setField(field.key, Number(e.target.value) || 0)}
+                          onChange={(e) =>
+                            setField(field.key, e.target.value === "" ? (field.isNullable ? null : 0) : Number(e.target.value))
+                          }
                         >
                           <option value="">-- Select --</option>
                           {(enumOptions[field.key] ?? []).map((opt) => (

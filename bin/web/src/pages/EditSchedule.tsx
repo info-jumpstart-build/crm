@@ -11,15 +11,15 @@ import "../styles/editForm.css";
 export interface Schedule {
   id: number;
   name: string;
-  cron_every_id: number;
-  cron_minute_id: number;
-  cron_hour_id: number;
-  cron_dom_id: number;
-  cron_month_id: number;
-  cron_dow_id: number;
+  cron_every_id: number | null;
+  cron_minute_id: number | null;
+  cron_hour_id: number | null;
+  cron_dom_id: number | null;
+  cron_month_id: number | null;
+  cron_dow_id: number | null;
   schedule_label: string;
-  next_run_time: string;
-  last_run_time: string;
+  next_run_time: string | null;
+  last_run_time: string | null;
   is_active: number;
   created_by: string;
   last_updated: string;
@@ -47,25 +47,26 @@ interface FormField {
   fkVar: string;
   isGlobal: boolean;
   isId: boolean;
+  isNullable: boolean;
 }
 
 const FORM_FIELDS: FormField[] = [
-  { key: "id", label: "", kind: "number", fkVar: "", isGlobal: false, isId: true },
-  { key: "name", label: "Name", kind: "string", fkVar: "", isGlobal: false, isId: false },
-  { key: "cron_every_id", label: "Run At", kind: "enum", fkVar: "cronevery", isGlobal: false, isId: false },
-  { key: "cron_minute_id", label: "Minute", kind: "enum", fkVar: "cronminute", isGlobal: false, isId: false },
-  { key: "cron_hour_id", label: "Hour", kind: "enum", fkVar: "cronhour", isGlobal: false, isId: false },
-  { key: "cron_dom_id", label: "Day Of Month", kind: "enum", fkVar: "crondom", isGlobal: false, isId: false },
-  { key: "cron_month_id", label: "Month", kind: "enum", fkVar: "cronmonth", isGlobal: false, isId: false },
-  { key: "cron_dow_id", label: "Day Of Week", kind: "enum", fkVar: "crondow", isGlobal: false, isId: false },
-  { key: "schedule_label", label: "Schedule Label", kind: "string", fkVar: "", isGlobal: false, isId: false },
-  { key: "next_run_time", label: "Next Run Time", kind: "date", fkVar: "", isGlobal: false, isId: false },
-  { key: "last_run_time", label: "Last Run Time", kind: "date", fkVar: "", isGlobal: false, isId: false },
-  { key: "is_active", label: "Active", kind: "number", fkVar: "", isGlobal: true, isId: false },
-  { key: "created_by", label: "Created By", kind: "string", fkVar: "", isGlobal: true, isId: false },
-  { key: "last_updated", label: "Last Updated", kind: "date", fkVar: "", isGlobal: true, isId: false },
-  { key: "last_updated_by", label: "Last Updated By", kind: "string", fkVar: "", isGlobal: true, isId: false },
-  { key: "txn_id", label: "Txn Id", kind: "number", fkVar: "", isGlobal: true, isId: false },
+  { key: "id", label: "", kind: "number", fkVar: "", isGlobal: false, isId: true, isNullable: false },
+  { key: "name", label: "Name", kind: "string", fkVar: "", isGlobal: false, isId: false, isNullable: false },
+  { key: "cron_every_id", label: "Run At", kind: "enum", fkVar: "cronevery", isGlobal: false, isId: false, isNullable: true },
+  { key: "cron_minute_id", label: "Minute", kind: "enum", fkVar: "cronminute", isGlobal: false, isId: false, isNullable: true },
+  { key: "cron_hour_id", label: "Hour", kind: "enum", fkVar: "cronhour", isGlobal: false, isId: false, isNullable: true },
+  { key: "cron_dom_id", label: "Day Of Month", kind: "enum", fkVar: "crondom", isGlobal: false, isId: false, isNullable: true },
+  { key: "cron_month_id", label: "Month", kind: "enum", fkVar: "cronmonth", isGlobal: false, isId: false, isNullable: true },
+  { key: "cron_dow_id", label: "Day Of Week", kind: "enum", fkVar: "crondow", isGlobal: false, isId: false, isNullable: true },
+  { key: "schedule_label", label: "Schedule Label", kind: "string", fkVar: "", isGlobal: false, isId: false, isNullable: false },
+  { key: "next_run_time", label: "Next Run Time", kind: "date", fkVar: "", isGlobal: false, isId: false, isNullable: true },
+  { key: "last_run_time", label: "Last Run Time", kind: "date", fkVar: "", isGlobal: false, isId: false, isNullable: true },
+  { key: "is_active", label: "Active", kind: "number", fkVar: "", isGlobal: true, isId: false, isNullable: false },
+  { key: "created_by", label: "Created By", kind: "string", fkVar: "", isGlobal: true, isId: false, isNullable: false },
+  { key: "last_updated", label: "Last Updated", kind: "date", fkVar: "", isGlobal: true, isId: false, isNullable: false },
+  { key: "last_updated_by", label: "Last Updated By", kind: "string", fkVar: "", isGlobal: true, isId: false, isNullable: false },
+  { key: "txn_id", label: "Txn Id", kind: "number", fkVar: "", isGlobal: true, isId: false, isNullable: false },
 ];
 
 const OWN_COLUMNS: DataTableColumn[] = [
@@ -90,15 +91,32 @@ function formatReadOnlyValue(value: unknown): string {
   return String(value);
 }
 
-function defaultValueForKind(kind: FormField["kind"]): string | number | boolean {
+// `null` for a nullable enum/FK field left unselected -- not `0`. Early on,
+// this defaulted every "enum" field to `0` unconditionally, which is a real
+// row id-shaped value, not an absence: the `<select>` below happened to
+// *display* as "-- Select --" for it too (0 matches no real `<option>`, so
+// the browser just falls back to showing the first one), so the field
+// looked empty while silently carrying 0 all the way into the INSERT --
+// landing in a FK column that doesn't enforce referential integrity, so it
+// never errored, it just left that row's joined display columns (e.g. a
+// status name/image) permanently blank. A nullable field now defaults to
+// (and can be explicitly reset to) `null`, which actually serializes as
+// JSON null -- what an `Option<_>` column on the Rust side expects for
+// "no value," rather than a number that happens to match no real row.
+function defaultValueForKind(kind: FormField["kind"], isNullable: boolean): string | number | boolean | null {
   switch (kind) {
-    case "number":
+    // Only a "enum" (FK/parent) field's 0 is a phantom row reference --
+    // plain "number" fields (e.g. a sort sequence) have no such row to
+    // misreference, so 0 stays a perfectly good default regardless of
+    // nullability.
     case "enum":
+      return isNullable ? null : 0;
+    case "number":
       return 0;
     case "boolean":
       return false;
     default:
-      return "";
+      return isNullable ? null : "";
   }
 }
 
@@ -110,7 +128,7 @@ function createEmptySchedule(): Schedule {
   // written to avoid a bare angle bracket following an identifier.
   const obj: { [key: string]: unknown } = {};
   for (const field of FORM_FIELDS) {
-    obj[field.key] = defaultValueForKind(field.kind);
+    obj[field.key] = defaultValueForKind(field.kind, field.isNullable);
   }
   return obj as unknown as Schedule;
 }
@@ -195,7 +213,7 @@ export default function EditSchedule() {
     };
   }, [api]);
 
-  function setField(key: string, value: string | number | boolean) {
+  function setField(key: string, value: string | number | boolean | null) {
     setFormData((current) => ({ ...current, [key]: value }));
   }
 
@@ -278,7 +296,9 @@ export default function EditSchedule() {
                           id={field.key}
                           className="form-control"
                           value={String(values[field.key] ?? "")}
-                          onChange={(e) => setField(field.key, Number(e.target.value) || 0)}
+                          onChange={(e) =>
+                            setField(field.key, e.target.value === "" ? (field.isNullable ? null : 0) : Number(e.target.value))
+                          }
                         >
                           <option value="">-- Select --</option>
                           {(enumOptions[field.key] ?? []).map((opt) => (

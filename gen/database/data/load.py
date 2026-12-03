@@ -158,6 +158,9 @@ def main():
         './ActivityType.query.generated.sql',
         './ActivityType.children.generated.sql',
         './ActivityType.map.generated.sql',
+        './ActivityStatus.query.generated.sql',
+        './ActivityStatus.children.generated.sql',
+        './ActivityStatus.map.generated.sql',
         './Org.query.generated.sql',
         './Org.children.generated.sql',
         './Org.map.generated.sql',
@@ -260,6 +263,9 @@ def main():
         './ExecLog.query.generated.sql',
         './ExecLog.children.generated.sql',
         './ExecLog.map.generated.sql',
+        './AgentToolCall.query.generated.sql',
+        './AgentToolCall.children.generated.sql',
+        './AgentToolCall.map.generated.sql',
     ]
 
     if not data_files:

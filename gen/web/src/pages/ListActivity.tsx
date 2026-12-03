@@ -11,6 +11,7 @@ export interface ActivityView {
   activity_type_id: number;
   notes: string;
   activity_date: string;
+  activity_status_id: number;
   is_active: number;
   created_by: string;
   last_updated: string;
@@ -20,6 +21,7 @@ export interface ActivityView {
   contact_first_name: string;
   contact_last_name: string;
   activity_type_name: string;
+  activity_status_name: string;
 }
 
 const DOMAIN_OBJECT_NAME = "Activity";
@@ -36,6 +38,7 @@ const columns: DataTableColumn[] = [
   { key: "contact_first_name", label: "Contact First Name" },
   { key: "contact_last_name", label: "Contact Last Name" },
   { key: "activity_type_name", label: "Type" },
+  { key: "activity_status_name", label: "Status" },
 ];
 
 // Matches the server's PropertyUpdateMessage (see

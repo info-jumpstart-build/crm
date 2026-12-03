@@ -30,6 +30,8 @@ import ListOpportunityStage from "./pages/ListOpportunityStage";
 import EditOpportunityStage from "./pages/EditOpportunityStage";
 import ListActivityType from "./pages/ListActivityType";
 import EditActivityType from "./pages/EditActivityType";
+import ListActivityStatus from "./pages/ListActivityStatus";
+import EditActivityStatus from "./pages/EditActivityStatus";
 import ListOrg from "./pages/ListOrg";
 import EditOrg from "./pages/EditOrg";
 import ListOperation from "./pages/ListOperation";
@@ -98,6 +100,8 @@ import ListWorkflow from "./pages/ListWorkflow";
 import EditWorkflow from "./pages/EditWorkflow";
 import ListExecLog from "./pages/ListExecLog";
 import EditExecLog from "./pages/EditExecLog";
+import ListAgentToolCall from "./pages/ListAgentToolCall";
+import EditAgentToolCall from "./pages/EditAgentToolCall";
 
 export default function App() {
   return (
@@ -123,6 +127,10 @@ export default function App() {
                 <Route path="/activitytype" element={<ListActivityType />} />
                 <Route path="/edit-activitytype" element={<EditActivityType />} />
                 <Route path="/edit-activitytype/:id" element={<EditActivityType />} />
+          
+                <Route path="/activitystatus" element={<ListActivityStatus />} />
+                <Route path="/edit-activitystatus" element={<EditActivityStatus />} />
+                <Route path="/edit-activitystatus/:id" element={<EditActivityStatus />} />
           
                 <Route path="/org" element={<ListOrg />} />
                 <Route path="/edit-org" element={<EditOrg />} />
@@ -259,6 +267,10 @@ export default function App() {
                 <Route path="/execlog" element={<ListExecLog />} />
                 <Route path="/edit-execlog" element={<EditExecLog />} />
                 <Route path="/edit-execlog/:id" element={<EditExecLog />} />
+          
+                <Route path="/agenttoolcall" element={<ListAgentToolCall />} />
+                <Route path="/edit-agenttoolcall" element={<EditAgentToolCall />} />
+                <Route path="/edit-agenttoolcall/:id" element={<EditAgentToolCall />} />
                 <Route path="*" element={<p role="alert">Sorry, there's nothing at this address.</p>} />
               </Routes>
             </MainLayout>

@@ -72,6 +72,15 @@ impl Activity {
         self.base.set("activity_date", serde_json::json!(value.format("%Y-%m-%dT%H:%M:%S%.f").to_string()));
     }
     
+    /// Status
+    pub fn activity_status_id(&self) -> i64 {
+        self.base.get("activity_status_id").as_i64().unwrap_or_default()
+    }
+
+    pub fn set_activity_status_id(&mut self, value: i64) {
+        self.base.set("activity_status_id", serde_json::json!(value));
+    }
+    
     /// Active
     pub fn is_active(&self) -> i32 {
         self.base.get("is_active").as_i64().unwrap_or_default() as i32
@@ -144,6 +153,8 @@ impl DomainObject for Activity {
             
             ColumnInfo::new("activity_date", "Date", "", "", "", "", "timestamp"),
             
+            ColumnInfo::new("activity_status_id", "Status", "ActivityStatus", "enum", "activity_status", "activitystatus", "bigint"),
+            
             ColumnInfo::new("is_active", "Active", "", "", "", "", "integer"),
             
             ColumnInfo::new("created_by", "Created By", "", "", "", "", "varchar"),
@@ -181,6 +192,8 @@ impl DomainObject for Activity {
         self.base.defaults.entry("notes".to_string()).or_insert(serde_json::Value::Null);
         
         self.base.defaults.entry("activity_date".to_string()).or_insert(serde_json::Value::Null);
+        
+        self.base.defaults.entry("activity_status_id".to_string()).or_insert(serde_json::Value::Null);
         
         self.base.defaults.entry("is_active".to_string()).or_insert(serde_json::Value::Null);
         
@@ -307,6 +320,15 @@ impl ActivityView {
 
     pub fn set_activity_type_name(&mut self, value: String) {
         self.inner.base.set("activity_type_name", serde_json::json!(value));
+    }
+                        
+    /// Status
+    pub fn activity_status_name(&self) -> String {
+        self.inner.base.get("activity_status_name").as_str().unwrap_or_default().to_string()
+    }
+
+    pub fn set_activity_status_name(&mut self, value: String) {
+        self.inner.base.set("activity_status_name", serde_json::json!(value));
     }
                         }
 

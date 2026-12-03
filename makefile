@@ -11,7 +11,6 @@ generate:
 
 build:
 	@$(MAKE) -C ./gen/server/api
-	@$(MAKE) -C ./gen/server/mcp
 	@$(MAKE) -C ./gen/server/scheduler
 	@$(MAKE) -C ./gen/server/scriptagent
 	@$(MAKE) -C ./gen/web

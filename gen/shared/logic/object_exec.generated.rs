@@ -25,6 +25,8 @@ pub fn object_exec(
         
         "activitytype" | "activity_type" => crate::ActivityTypeLogic::exec(method, ctx),
         
+        "activitystatus" | "activity_status" => crate::ActivityStatusLogic::exec(method, ctx),
+        
         "org" => crate::OrgLogic::exec(method, ctx),
         
         "operation" => crate::OperationLogic::exec(method, ctx),
@@ -92,6 +94,8 @@ pub fn object_exec(
         "workflow" => crate::WorkflowLogic::exec(method, ctx),
         
         "execlog" | "exec_log" => crate::ExecLogLogic::exec(method, ctx),
+        
+        "agenttoolcall" | "agent_tool_call" => crate::AgentToolCallLogic::exec(method, ctx),
                 _ => Err(LogicError::Event(format!("unknown object '{}'", domain_obj))),
     }
 }
@@ -112,6 +116,8 @@ pub fn object_exec_unchecked(
         "opportunitystage" | "opportunity_stage" => crate::OpportunityStageLogic::exec_unchecked(method, ctx),
         
         "activitytype" | "activity_type" => crate::ActivityTypeLogic::exec_unchecked(method, ctx),
+        
+        "activitystatus" | "activity_status" => crate::ActivityStatusLogic::exec_unchecked(method, ctx),
         
         "org" => crate::OrgLogic::exec_unchecked(method, ctx),
         
@@ -180,6 +186,8 @@ pub fn object_exec_unchecked(
         "workflow" => crate::WorkflowLogic::exec_unchecked(method, ctx),
         
         "execlog" | "exec_log" => crate::ExecLogLogic::exec_unchecked(method, ctx),
+        
+        "agenttoolcall" | "agent_tool_call" => crate::AgentToolCallLogic::exec_unchecked(method, ctx),
                 _ => Err(LogicError::Event(format!("unknown object '{}'", domain_obj))),
     }
 }

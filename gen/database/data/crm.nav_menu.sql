@@ -38,6 +38,10 @@ INSERT INTO core.nav_menu(id, txn_id, parent_id, ordinal, name, link, is_active,
 SELECT n, n, (SELECT id FROM core.nav_menu WHERE parent_id = 0 AND name = 'Reference' AND is_active = 1), 1, 'Activity Type', '/activitytype', 1, current_user, now(), current_user
 FROM (SELECT nextval('core.nav_menu_identity') n) t;
         
+INSERT INTO core.nav_menu(id, txn_id, parent_id, ordinal, name, link, is_active, created_by, last_updated, last_updated_by)
+SELECT n, n, (SELECT id FROM core.nav_menu WHERE parent_id = 0 AND name = 'Reference' AND is_active = 1), 2, 'Activity Status', '/activitystatus', 1, current_user, now(), current_user
+FROM (SELECT nextval('core.nav_menu_identity') n) t;
+        
 -- Insert parent menu item
 INSERT INTO core.nav_menu(id, txn_id, parent_id, ordinal, name, link, is_active, created_by, last_updated, last_updated_by)
 SELECT n, n, 0, 2, 'Admin', '', 1, current_user, now(), current_user
@@ -102,5 +106,9 @@ FROM (SELECT nextval('core.nav_menu_identity') n) t;
         
 INSERT INTO core.nav_menu(id, txn_id, parent_id, ordinal, name, link, is_active, created_by, last_updated, last_updated_by)
 SELECT n, n, (SELECT id FROM core.nav_menu WHERE parent_id = 0 AND name = 'System' AND is_active = 1), 8, 'Data Source', '/datasource', 1, current_user, now(), current_user
+FROM (SELECT nextval('core.nav_menu_identity') n) t;
+        
+INSERT INTO core.nav_menu(id, txn_id, parent_id, ordinal, name, link, is_active, created_by, last_updated, last_updated_by)
+SELECT n, n, (SELECT id FROM core.nav_menu WHERE parent_id = 0 AND name = 'System' AND is_active = 1), 9, 'Agent Tool Calls', '/agenttoolcall', 1, current_user, now(), current_user
 FROM (SELECT nextval('core.nav_menu_identity') n) t;
         

@@ -26,7 +26,9 @@ impl ActivityTest {
         
         let v = BaseTest::get_test_data(&record, "TIMESTAMP", "random", "NULL");
         record.set("activity_date", v);
-                Logger::info(format!("Testing ActivityLogic insert: {}", record.to_json()));
+        
+        record.set("activity_status_id", serde_json::json!(BaseTest::get_last_id("activitystatus")));
+                    Logger::info(format!("Testing ActivityLogic insert: {}", record.to_json()));
         let mut ctx = LogicContext::for_record(record);
         ActivityLogic::exec("insert", &mut ctx)?;
         let id = ctx.transaction.get("id").as_i64().unwrap_or_default();
@@ -36,7 +38,7 @@ impl ActivityTest {
         let mut verify_ctx = LogicContext::for_id(id);
         let persisted = ActivityLogic::exec("get", &mut verify_ctx)?;
         let verify_fields: &[&str] = &[
-"contact_id", "activity_type_id", "notes",         ];
+"contact_id", "activity_type_id", "notes", "activity_status_id",         ];
         BaseTest::assert_persisted("Activity::insert", &ctx.transaction, &persisted, verify_fields)?;
         Ok(())
     }
@@ -61,7 +63,9 @@ impl ActivityTest {
         
         let v = BaseTest::get_test_data(&record, "TIMESTAMP", "random", "NULL");
         record.set("activity_date", v);
-                Logger::info(format!("Testing ActivityLogic update: {}", record.to_json()));
+        
+        record.set("activity_status_id", serde_json::json!(BaseTest::get_last_id("activitystatus")));
+                    Logger::info(format!("Testing ActivityLogic update: {}", record.to_json()));
         let mut ctx = LogicContext::for_record(record);
         ctx.set_arg("id", serde_json::json!(last_id));
         ActivityLogic::exec("update", &mut ctx)?;
@@ -70,7 +74,7 @@ impl ActivityTest {
         let mut verify_ctx = LogicContext::for_id(last_id);
         let persisted = ActivityLogic::exec("get", &mut verify_ctx)?;
         let verify_fields: &[&str] = &[
-"contact_id", "activity_type_id", "notes",         ];
+"contact_id", "activity_type_id", "notes", "activity_status_id",         ];
         BaseTest::assert_persisted("Activity::update", &ctx.transaction, &persisted, verify_fields)?;
         Ok(())
     }
