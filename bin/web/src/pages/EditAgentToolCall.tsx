@@ -259,7 +259,7 @@ export default function EditAgentToolCall() {
     navigate(returnUrl ?? "/agenttoolcall");
   }
 
-  const rwkString = [formData.tool_name]
+  const rwkString = []
     .filter((v) => v !== null && v !== undefined && v !== "")
     .join(" ");
 
